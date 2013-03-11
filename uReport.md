@@ -8,7 +8,7 @@ First uReports were not versioned at all because of quick evolution. uReport0 is
 uReport1 format was designed for the needs of ABRT (at that moment processing C/C++ crashes, unhandled Python exceptions and kerneloopses). The background idea is that all the reports contain a stacktrace and some metadata about the environment (OS version, CPU architecture, kernel version...). Only supported fields are allowed. Some of them are mandatory, some are not. Any uReport containing excessive fields or missing mandatory fields will fail parsing.
 
 ### Supported fields
-* `ureport_version` MUST be set to `1` in order to be parsed and processed by uReport1 workflow
+* `ureport_version` _(int)_ MUST be set to `1` in order to be parsed and processed by uReport1 workflow
 * `type` _(string)_ either of `userspace` `python` `kerneloops`
 * `reason` _(string)_ a short message describing what happend
 * `uptime` _(int)_ uptime of the machine
@@ -116,7 +116,133 @@ Example:
 * New types of problems are appearing, uReport1 is not generic enough to handle differences (SELinux AVC denial does not contain stacktrace, kerneloops does not contain executable...)
 * All reports are handled in the same way. This either results into special-casing in code (`if type != "python"` etc.) or into lower-quality results (clustering kerneloops and C/C++ with the same parameters does not work well).
 
-## uReport2
+## uReport2 (draft)
+The format of uReport2 is derived from the new pluginable model of faf project. It only contains a very common metadata and the identification of OS plugin and Problem plugin. Only the common part is parsed by a global parser. Custom parts are forwarded to the plugins. All common fields are required (common fields are those described below except for `custom`). All excessive fields are ignored.
+
+uReport2 is still being designed, any RFEs are welcome.
+
+### Supported fields
+* `ureport_version` _(int)_ must be set to `2` in order to be parsed and processed by uReport2 workflow
+* `type` _(string)_ must match to the `name` of any installed Problem plugin
+* `os` _(obj)_ operating system
+* * `name` _(string)_ must match the `name` of any installed OS plugin
+* * `version` _(string)_ must match to the version in storage
+* * `arch` _(string)_ CPU architecture
+* `interpreter` _(obj)_ OS-independent identification of the interpreter of the application (e.g. Kernel for binaries, Python for python scripts, Eclipse for its plugins etc.)
+* * `name` _(string)_
+* * `version` _(string)_
+* `reason` _(string)_ a short message describing what happend
+* `reporter` _(obj)_ identification of the client application
+* * `name` _(string)_
+* * `version` _(string)_
+* `custom` _(obj)_ plugin-dependent part of the uReport
+* * `os` _(obj)_ whatever - forwarded to OS plugin
+* * `problem` _(obj)_ whatever - forwarded to Problem plugin
+
+Examples:
+```
+ureport = {
+  "ureport_version": 2,
+
+  "type": "ccpp",                   # problem plugin
+
+  "os": {
+    "name": "fedora",               # OS plugin
+    "version": "16",
+    "arch": "x86_64",
+  },
+
+  "interpreter": {
+    "name": "kernel",
+    "version": "3.7.9-205.fc18",
+  },
+
+  "reason": "Killed by SIGSEGV",
+
+  "reporter": {
+    "name": "ABRT",
+    "version": "2.0.20",
+  }
+
+  "custom": {
+    "os": {
+       "kernel": "3.7.9-205.fc18",
+       "glibc": "2.16-28.fc18",
+       "selinux": {
+         "mode": "enforcing",
+         "policy": "3.11.1-81.fc18",
+       },
+    },
+
+    "problem": {
+      "core_backtrace": {
+        0: {                             # thread
+          0: {                           # frame
+            "funcname": "main",
+            "funchash": "abcdef",
+            "offset": 12345,
+            "buildid": "fedcba",
+          },
+        },
+      },
+
+      "package": {
+        "name": "coreutils",
+        "epoch": "0",
+        "version": "8.17",
+        "release": "8.fc18",
+        "arch": "x86_64",
+      },
+
+      "executable": "/bin/sleep",
+    },
+  },
+}
+```
+
+```
+ureport = {
+  "ureport_version": 2,
+
+  "type" = "eclipse",                 # problem plugin
+
+  "os": {                             # OS plugin
+    "name": "windows",
+    "version": "7",
+    "arch": "i386",
+  },
+
+  "interpreter": {
+    "name": "eclipse",
+    "version": "juno",
+  },
+
+  "reason": "Plugin unresponsive for 60 seconds",
+
+  "reporter": {
+    "name": "Eclipse Problem Reporter",
+    "version": "1.0.0",
+  },
+
+  "custom": {
+    "os": { # just an example, I have no idea what is relevant for debugging Windows
+      "service_pack": 1,
+      "antivirus": "nod32",
+      "uptime": 249200,
+    },
+
+    "problem": { # again an example, no idea what is relevant for Eclipse
+      "plugin_name": "Testing plugin",
+      "class_name": "TestingPlugin",
+      "exception": "UnresponsivePluginException",
+
+      "backtrace": {
+        ...
+      },
+    },
+  },
+}
+```
 
 ## Anonymity
 uReport MUST NOT contain any private data. uReports are considered public and may be accessed through the web UI or web API, forwarded to other instances or archived. Clients need to think about the data they are sending. These may contain passwords, credit card numbers, private keys etc.
