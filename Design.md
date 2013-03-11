@@ -63,7 +63,7 @@ OS to consider:
 
 \* Mostly by request from Java people, because they have the majority of their users running these systems. They can only be supported in a limited way (problem _P_ happened on system _S_ and that's it), unless a reciprocal interest shows up.
 
-See https://github.com/abrt/faf/wiki/Operating-system-plugins for information about the API.
+See https://github.com/abrt/faf/wiki/Operating-System-Plugins for information about the API.
 
 **Problem plugins**
 
@@ -81,7 +81,7 @@ Problem types to consider (these where I remember at least one person being inte
 * Android app crashes
 * whatever you like
 
-See https://github.com/abrt/faf/wiki/Problem-plugins for information about the API.
+See https://github.com/abrt/faf/wiki/Problem-Plugins for information about the API.
 
 **Bug tracker plugins**
 
@@ -97,4 +97,4 @@ Bug trackers to consider:
 * Launchpad
 * whatever you like
 
-See https://github.com/abrt/faf/wiki/Bug-tracker-plugins for information about the API.
+See https://github.com/abrt/faf/wiki/Bug-Tracker-Plugins for information about the API.
