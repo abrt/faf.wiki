@@ -38,7 +38,14 @@ Scripts operating the plugins:
 Each needs to have a synchronous version (command line) and an asynchronous version (scheduled and executed on a "random" machine). Global locks need to be implemented so that the same script does not run on several machines at the same time.
 
 ### Plugins
-Plugins are python scripts with well defined API. There is no plan to add support for different programming languages. If you really want to use something custom, you can always do that and create minimalistic python bindings. There are 3 types of plugins:
+Plugins are python scripts with well defined API. There is no plan to add support for different programming languages. If you really want to use something custom, you can always do that and create minimalistic python bindings.
+
+There are few open problems:
+* Should the plugins be python modules or classes?
+* Should the plugins have full access to the storage?
+* How to easily install & uninstall plugins?
+
+There are 3 types of plugins:
 
 **OS plugins**
 
