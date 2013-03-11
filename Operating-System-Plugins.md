@@ -1,4 +1,4 @@
-# Operating system plugins
+# Operating System Plugins
 
 This is still being designed, RFEs are welcome.
 
