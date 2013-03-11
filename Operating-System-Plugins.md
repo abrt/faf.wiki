@@ -5,7 +5,7 @@ This is still being designed, RFEs are welcome.
 Example:
 ```
 name = "fedora"
-nice_name = "Fedora"
+nice_name = "Fedora "
 
 def install():
     """
