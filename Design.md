@@ -10,6 +10,8 @@ You can see the original design document here: https://github.com/abrt/abrt/blob
 ## New pluginable architecture (draft)
 The new pluginable architecture comes hand-in-hand with the design of uReport2 (see https://github.com/abrt/faf/wiki/uReport). The basic idea is that the core is just a "glue" operating the plugins, which contain the main logic.
 
+This is still being designed, RFEs are welcome.
+
 ### The core
 The core consists of 3 parts:
 
