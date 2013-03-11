@@ -3,7 +3,7 @@
 ## Original design
 You can see the original design document here: https://github.com/abrt/abrt/blob/master/doc/project/abrt.pdf?raw=true. There are several problems with the original design:
 * New problem types are appearing, they can not be easily added. All the problems are processed by the same logic at the moment.
-* Even non-linux operating systems need to be somehow handled (OS plugins below).
+* Even non-linux operating systems need to be somehow handled (see OS plugins below).
 * The whole service is more or less a monolithic app (even though in theory it should not be, the implementation is). The deployment and maintenance is not an easy job at all.
 * Although the design is OS-independent, the implementation is based on Fedora workflows. Adding support for another OS requires changes throughout the whole system.
 
