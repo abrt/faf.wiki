@@ -7,6 +7,20 @@ Example:
 name = "binary"
 nice_name = "Crash of user-space binary"
 
+def install():
+    """
+    Called when installing the plugin.
+    Create and fill all problem-specific tables and entries here.
+    """
+    pass
+
+def uninstall():
+    """
+    Called when uninstalling the plugin.
+    Clean up and drop all problem-specific tables and entries here.
+    """
+    pass
+
 def validate_ureport(ureport):
     """
     Validate the custom part of uReport. Return True/False.
