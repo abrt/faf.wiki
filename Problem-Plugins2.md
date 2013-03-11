@@ -1,4 +1,4 @@
-# Problem plugins
+# Problem Plugins
 
 This is still being designed, RFEs are welcome.
 
