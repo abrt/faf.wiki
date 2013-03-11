@@ -10,14 +10,14 @@ nice_name = "Fedora"
 def install():
     """
     Called when installing the plugin.
-    Create & fill all OS-specific tables and entries here.
+    Create and fill all OS-specific tables and entries here.
     """
     pass
 
 def uninstall():
     """
     Called when uninstalling the plugin.
-    Clean up & drop all OS-specific tables and entries here.
+    Clean up and drop all OS-specific tables and entries here.
     """
     pass
 
