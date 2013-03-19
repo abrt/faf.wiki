@@ -19,3 +19,5 @@ https://github.com/abrt/faf/wiki/Coding-Style
 https://github.com/abrt/faf/wiki/Packaging
 
 https://github.com/abrt/faf/wiki/Roadmap
+
+https://github.com/abrt/faf/wiki/Sending-Patches
