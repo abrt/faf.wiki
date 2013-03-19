@@ -10,6 +10,8 @@ https://github.com/abrt/faf/wiki/Problem-Plugins
 
 https://github.com/abrt/faf/wiki/Bug-Tracker-Plugins
 
+https://github.com/abrt/faf/wiki/Control-Scripts
+
 https://github.com/abrt/faf/wiki/Tracking-Upstream-Projects
 
 https://github.com/abrt/faf/wiki/Coding-Style
