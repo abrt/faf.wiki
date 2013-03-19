@@ -2,11 +2,13 @@
 
 This is still being designed, RFEs are welcome.
 
-We should start thinking about an unified coding style (although it is nice to know who wrote which part just by looking at the code :)). A few ideas that came to my mind:
-* Python3 compliant?
-* 80/100/120 characters long lines?
-* How to write the horrible SQLAlchemy queries?
-* Use docstrings
-* Limited commit access & code reviews
+* Follow [PEP 8](http://www.python.org/dev/peps/pep-0008/)
+* All code should be Python 3 compliant
+* Use 4 spaces for indentation, do not use tabs
+* Only import what you really need
+* Use docstrings for functions and methods
+* Limit lines to 79 characters (it's in PEP 8 :))
+* Use `if x is None:` and `if x is not None:` rather than `if x:`, `if not x:` or `if not x is None:`
+* Use `FafError` or its subclass when raising an exception related to faf.
 
 Open discussion
