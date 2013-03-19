@@ -1,5 +1,4 @@
 # Roadmap
-
 Draft
 
 ## Stage 1
@@ -11,8 +10,10 @@ Before starting the implementation
 * Rename the project
 
 ## Stage 2
-Achieve the same functionality as the original service
+Achieve a maintainable application with the same functionality as the former implementation
 
+* Rework git directory structure
+* Change the SPEC to follow https://github.com/abrt/faf/wiki/Packaging
 * Create control scripts
 * - Create controller binary
 * - `save-reports`
@@ -40,5 +41,6 @@ Achieve the same functionality as the original service
 Push it forward, not really structured, just some ideas:
 * Add more distributions
 * Add more problem types
+* Convince people to use it :)
 * Incorporate some knowledgebase
 * Cross-distro patch backporting? (uh!)
