@@ -10,5 +10,6 @@ This is still being designed, RFEs are welcome.
 * Limit lines to 79 characters (it's in PEP 8 :))
 * Use `if x is None:` and `if x is not None:` rather than `if x:`, `if not x:` or `if not x is None:`
 * Use `FafError` or its subclass when raising an exception related to faf.
+* For strings, use double quotes rather than single quotes - `"string"` rather than `'string'`.
 
 Open discussion
