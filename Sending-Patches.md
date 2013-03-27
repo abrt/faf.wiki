@@ -6,7 +6,7 @@ We are happy to accept patches. To make the processing as simple and straightfor
 * Use `git format-patch`
 * The patch set should contain test(s) for the implemented features or fixed bugs (see below)
 * Each patch set should be associated with an [issue](https://github.com/abrt/faf/issues) describing the problem background
-* Patches must applicable to `master` branch.
+* Patches must be applicable to `master` branch.
 
 ## Tests
 Tests should be separate patches, last elements of the patch set.
