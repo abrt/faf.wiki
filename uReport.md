@@ -163,6 +163,10 @@ ureport = {
     ],
     "executable": "/bin/sleep",
     "signal": 11,                 # might be per-thread, need to investigate
+    "user": {
+      "root": false,
+      "local": true
+    },
   },
 
   "os": {
@@ -172,10 +176,6 @@ ureport = {
     "selinux": {
       "mode": "enforcing",
       "policy": "3.11.1-81.fc18",
-    },
-    "user": {
-      "root": false,
-      "local": true
     },
   },
 
