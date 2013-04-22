@@ -145,18 +145,24 @@ ureport = {
   "ureport_version": 2,
 
   "problem": {
-    "type": "ccpp",                   # problem plugin
-    "core_backtrace": {
-      0: {                             # thread
-        0: {                           # frame
-          "funcname": "main",
-          "funchash": "abcdef",
-          "offset": 12345,
-          "buildid": "fedcba",
-        },
-      },
-    },
+    "type": "ccpp",               # problem plugin
+    "core_stacktrace": [          # threads
+      {
+        "crash_thread": true,
+        "frames": [
+          {                       # frame (top frame = most recently called)
+            "address": 4195358,
+            "build_id": "fedcba",
+            "build_id_offset": 12345,
+            "function_name": "main",
+            "fingerprint": "27fec48d69579748149aa1a5456ea2d906ff5744",
+            "fingerprint_hashed": true # optional, assume true?
+          }
+        ]
+      }
+    ],
     "executable": "/bin/sleep",
+    "signal": 11,                 # might be per-thread, need to investigate
   },
 
   "os": {
