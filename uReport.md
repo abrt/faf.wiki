@@ -144,12 +144,29 @@ Examples:
 ureport = {
   "ureport_version": 2,
 
-  "type": "ccpp",                   # problem plugin
+  "problem": {
+    "type": "ccpp",                   # problem plugin
+    "core_backtrace": {
+      0: {                             # thread
+        0: {                           # frame
+          "funcname": "main",
+          "funchash": "abcdef",
+          "offset": 12345,
+          "buildid": "fedcba",
+        },
+      },
+    },
+    "executable": "/bin/sleep",
+  },
 
   "os": {
     "name": "fedora",               # OS plugin
     "version": "16",
     "arch": "x86_64",
+    "selinux": {
+      "mode": "enforcing",
+      "policy": "3.11.1-81.fc18",
+    },
   },
 
   "interpreter": {
@@ -162,40 +179,6 @@ ureport = {
   "reporter": {
     "name": "ABRT",
     "version": "2.0.20",
-  }
-
-  "custom": {
-    "os": {
-       "kernel": "3.7.9-205.fc18",
-       "glibc": "2.16-28.fc18",
-       "selinux": {
-         "mode": "enforcing",
-         "policy": "3.11.1-81.fc18",
-       },
-    },
-
-    "problem": {
-      "core_backtrace": {
-        0: {                             # thread
-          0: {                           # frame
-            "funcname": "main",
-            "funchash": "abcdef",
-            "offset": 12345,
-            "buildid": "fedcba",
-          },
-        },
-      },
-
-      "package": {
-        "name": "coreutils",
-        "epoch": "0",
-        "version": "8.17",
-        "release": "8.fc18",
-        "arch": "x86_64",
-      },
-
-      "executable": "/bin/sleep",
-    },
   },
 }
 ```
@@ -204,12 +187,25 @@ ureport = {
 ureport = {
   "ureport_version": 2,
 
-  "type" = "eclipse",                 # problem plugin
+  "problem" = {
+    "type": "eclipse",                 # problem plugin
+
+    "plugin_name": "Testing plugin",
+    "class_name": "TestingPlugin",
+    "exception": "UnresponsivePluginException",
+
+    "backtrace": {
+       ...
+     },
+  },
 
   "os": {                             # OS plugin
     "name": "windows",
     "version": "7",
     "arch": "i386",
+    "service_pack": 1,
+    "antivirus": "nod32",
+    "uptime": 249200,
   },
 
   "interpreter": {
@@ -222,24 +218,6 @@ ureport = {
   "reporter": {
     "name": "Eclipse Problem Reporter",
     "version": "1.0.0",
-  },
-
-  "custom": {
-    "os": { # just an example, I have no idea what is relevant for debugging Windows
-      "service_pack": 1,
-      "antivirus": "nod32",
-      "uptime": 249200,
-    },
-
-    "problem": { # again an example, no idea what is relevant for Eclipse
-      "plugin_name": "Testing plugin",
-      "class_name": "TestingPlugin",
-      "exception": "UnresponsivePluginException",
-
-      "backtrace": {
-        ...
-      },
-    },
   },
 }
 ```
