@@ -169,10 +169,22 @@ ureport = {
     },
   },
 
-  "interpreter": {
-    "name": "kernel",
-    "version": "3.7.9-205.fc18",
-  },
+  "packages": [
+    {
+      "name": "kernel",
+      "version": "3.7.9",
+      "release": "205.fc18"
+      "epoch": 0,
+      "architecture": "x86_64",
+    },
+    {
+      "name": "glibc",
+      "version": "2.16",
+      "release": "30.fc18"
+      "epoch": 0,
+      "architecture": "x86_64",
+    },
+  ],
 
   "reason": "Killed by SIGSEGV",
 
