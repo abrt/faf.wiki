@@ -123,21 +123,19 @@ uReport2 is still being designed, any RFEs are welcome.
 
 ### Supported fields
 * `ureport_version` _(int)_ must be set to `2` in order to be parsed and processed by uReport2 workflow
-* `type` _(string)_ must match to the `name` of any installed Problem plugin
-* `os` _(obj)_ operating system
+* `problem` _(obj)_ problem, passed to Problem plugin
+* * `type` _(string)_ must match to the `name` of any installed Problem plugin
+* * anything else
+* `os` _(obj)_ operating system - passed to OS plugin
 * * `name` _(string)_ must match the `name` of any installed OS plugin
 * * `version` _(string)_ must match to the version in storage
 * * `arch` _(string)_ CPU architecture
-* `interpreter` _(obj)_ OS-independent identification of the interpreter of the application (e.g. Kernel for binaries, Python for python scripts, Eclipse for its plugins etc.)
-* * `name` _(string)_
-* * `version` _(string)_
+* * anything else
+* `packages` _(list)_ list of affected packages, the nature of "package" is defined by the OS plugin
 * `reason` _(string)_ a short message describing what happend
 * `reporter` _(obj)_ identification of the client application
 * * `name` _(string)_
 * * `version` _(string)_
-* `custom` _(obj)_ plugin-dependent part of the uReport
-* * `os` _(obj)_ whatever - forwarded to OS plugin
-* * `problem` _(obj)_ whatever - forwarded to Problem plugin
 
 Examples:
 ```
@@ -230,10 +228,12 @@ ureport = {
     "uptime": 249200,
   },
 
-  "interpreter": {
-    "name": "eclipse",
-    "version": "juno",
-  },
+  "packages": [
+    {
+      "name": "eclipse",
+      "version": "juno",
+    },
+  ],
 
   "reason": "Plugin unresponsive for 60 seconds",
 
