@@ -117,9 +117,7 @@ Example:
 * All reports are handled in the same way. This either results into special-casing in code (`if type != "python"` etc.) or into lower-quality results (clustering kerneloops and C/C++ with the same parameters does not work well).
 
 ## uReport2 (draft)
-The format of uReport2 is derived from the new pluginable model of faf project. It only contains a very common metadata and the identification of OS plugin and Problem plugin. Only the common part is parsed by a global parser. Custom parts are forwarded to the plugins. All common fields are required (common fields are those described below except for `custom`). All excessive fields are ignored.
-
-uReport2 is still being designed, any RFEs are welcome.
+The format of uReport2 is derived from the new pluginable model of faf project. It only contains a common metadata and the identification of OS plugin and Problem plugin. Only the common part is parsed by a global parser. `os` and `packages` are handled by OS plugin, `problem` is handled by Problem plugin. All excessive fields are ignored.
 
 ### Supported fields
 * `ureport_version` _(int)_ must be set to `2` in order to be parsed and processed by uReport2 workflow
@@ -132,7 +130,7 @@ uReport2 is still being designed, any RFEs are welcome.
 * * `arch` _(string)_ CPU architecture
 * * anything else
 * `packages` _(list)_ list of affected packages, the nature of "package" is defined by the OS plugin
-* `reason` _(string)_ a short message describing what happend
+* `reason` _(string)_ a short (human-readable) message describing what happend
 * `reporter` _(obj)_ identification of the client application
 * * `name` _(string)_
 * * `version` _(string)_
@@ -153,8 +151,7 @@ ureport = {
             "build_id": "fedcba",
             "build_id_offset": 12345,
             "function_name": "main",
-            "fingerprint": "27fec48d69579748149aa1a5456ea2d906ff5744",
-            "fingerprint_hashed": true # optional, assume true?
+            "fingerprint": "27fec48d69579748149aa1a5456ea2d906ff5744"
           }
         ]
       }
@@ -164,7 +161,7 @@ ureport = {
     "user": {
       "root": false,
       "local": true
-    },
+    }
   },
 
   "os": {
@@ -173,8 +170,8 @@ ureport = {
     "arch": "x86_64",
     "selinux": {
       "mode": "enforcing",
-      "policy": "3.11.1-81.fc18",
-    },
+      "policy": "3.11.1-81.fc18"
+    }
   },
 
   "packages": [
@@ -183,23 +180,23 @@ ureport = {
       "version": "3.7.9",
       "release": "205.fc18"
       "epoch": 0,
-      "architecture": "x86_64",
+      "architecture": "x86_64"
     },
     {
       "name": "glibc",
       "version": "2.16",
       "release": "30.fc18"
       "epoch": 0,
-      "architecture": "x86_64",
-    },
+      "architecture": "x86_64"
+    }
   ],
 
   "reason": "Killed by SIGSEGV",
 
   "reporter": {
     "name": "ABRT",
-    "version": "2.0.20",
-  },
+    "version": "2.0.20"
+  }
 }
 ```
 
@@ -216,7 +213,7 @@ ureport = {
 
     "backtrace": {
        ...
-     },
+     }
   },
 
   "os": {                             # OS plugin
@@ -225,22 +222,90 @@ ureport = {
     "arch": "i386",
     "service_pack": 1,
     "antivirus": "nod32",
-    "uptime": 249200,
+    "uptime": 249200
   },
 
   "packages": [
     {
       "name": "eclipse",
-      "version": "juno",
-    },
+      "version": "juno"
+    }
   ],
 
   "reason": "Plugin unresponsive for 60 seconds",
 
   "reporter": {
     "name": "Eclipse Problem Reporter",
-    "version": "1.0.0",
+    "version": "1.0.0"
+  }
+}
+```
+
+```
+{
+  "ureport_version": 2,
+
+  "reason": "TypeError in /usr/bin/retrace-server-reposync:171",
+
+  "problem": {
+    "type": "python",
+    "exception_name": "TypeError",
+    "component": "retrace-server",
+    "traceback": [
+      {
+        "file_name": "/usr/lib64/python2.7/logging/__init__.py",
+        "file_line": 190,
+        "is_module": false,
+        "function_name": "_checkLevel",
+        "line_contents": "raise TypeError(\\"Level not an integer or a valid string: %r\\" % level)"
+      },
+      {
+        "file_name": "/usr/lib64/python2.7/logging/__init__.py",
+        "file_line": 1116,
+        "is_module": false,
+        "function_name": "setLevel",
+        "line_contents": "self.level = _checkLevel(level)"
+      },
+      {
+        "file_name": "/usr/lib64/python2.7/logging/__init__.py",
+        "file_line": 1530,
+        "is_module": false,
+        "function_name": "basicConfig",
+        "line_contents": "root.setLevel(level)"
+      },
+      {
+        "file_name": "/usr/bin/retrace-server-reposync",
+        "file_line": 171,
+        "is_module": true,
+        "line_contents": "logging.basicConfig(level=logging.info)"
+      }
+    ],
+
+    "user": {
+      "root": false,
+      "local": true
+    }
   },
+
+  "os": {
+    "name": "Fedora",
+    "version": "18",
+    "architecture": "x86_64"
+  },
+
+  "packages": [
+    {
+      "name": "retrace-server",
+      "epoch": 0,
+      "version": "1.9",
+      "release": "1.fc18"
+    }
+  ],
+
+  "reporter": {
+    "name": "satyr",
+    "version": "0.3"
+  }
 }
 ```
 
