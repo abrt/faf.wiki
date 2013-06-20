@@ -15,27 +15,18 @@ This is still being designed, RFEs are welcome.
 ### The core
 The core consists of 3 parts:
 
+**The `pyfaf` library**
+
 **Storage**
 
 A relational database + filesystem storage for large data. This has already been implemented and seems to be generic enough to be easily reused.
 
-**WebUI**
-
+### WebUI
 Simplistic, with two basic ideas
 * _Developer experience_ - as many information about the problems as possible
 * _Manager experience_ - priorities, graaaaaphs :)
 
 A basic implementation is finished & working, but it can definitely be improved.
-
-**Control scripts**
-
-Scripts operating the plugins:
-* downloading packages
-* downloading OS metadata
-* reporting bugs
-* ...
-
-Each needs to have a synchronous version (command line) and an asynchronous version (scheduled and executed on a "random" machine). Global locks need to be implemented so that the same script does not run on several machines at the same time.
 
 ### Plugins
 Plugins are python scripts with well defined API. There is no plan to add support for different programming languages. If you really want to use something custom, you can always do that and create minimalistic python bindings.
@@ -45,7 +36,17 @@ There are few open problems:
 * Should the plugins have full access to the storage?
 * How to easily install & uninstall plugins?
 
-There are 3 types of plugins:
+There are 5 types of plugins:
+
+**Action plugins**
+
+The whole machinery is controlled by a single executable `faf`. Action plugins may be implemented to extend its functionality, e.g.
+* downloading packages
+* downloading OS metadata
+* reporting bugs
+* ...
+
+See https://github.com/abrt/faf/wiki/Action-Plugins for information about the API.
 
 **OS plugins**
 
@@ -64,6 +65,20 @@ OS to consider:
 \* Mostly by request from Java people, because they have the majority of their users running these systems. They can only be supported in a limited way (problem _P_ happened on system _S_ and that's it), unless a reciprocal interest shows up.
 
 See https://github.com/abrt/faf/wiki/Operating-System-Plugins for information about the API.
+
+**Repository plugins**
+
+Every bug report is filed against a software that needed to be published to get to users (packaged in an operating system, tarballed on a website, provided via an online marketplace...). FAF needs to track these repositories to have an overview of released versions and to be able to associate each report to the exact version of software and its related dependencies.
+
+Different types of repositories may be considered:
+* Yum
+* Apt
+* Open Build Service 
+* Eclipse
+* Gnome Extensions
+* ...
+
+See https://github.com/abrt/faf/wiki/Repository-Plugins for information about the API.
 
 **Problem plugins**
 
