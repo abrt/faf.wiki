@@ -1,40 +1,33 @@
 # Design
 
-## Original design
+## Original design (FAF 0)
 You can see the original design document here: https://github.com/abrt/abrt/blob/master/doc/project/abrt.pdf?raw=true. There are several problems with the original design:
 * New problem types are appearing, they can not be easily added. All the problems are processed by the same logic at the moment.
 * Even non-linux operating systems need to be somehow handled (see OS plugins below).
 * The whole service is more or less a monolithic app (even though in theory it should not be, the implementation is). The deployment and maintenance is not an easy job at all.
 * Although the design is OS-independent, the implementation is based on Fedora workflows. Adding support for another OS requires changes throughout the whole system.
 
-## New pluginable architecture (draft)
+## New pluginable architecture (FAF 1)
 The new pluginable architecture comes hand-in-hand with the design of uReport2 (see https://github.com/abrt/faf/wiki/uReport). The basic idea is that the core is just a "glue" operating the plugins, which contain the main logic.
 
-This is still being designed, RFEs are welcome.
-
 ### The core
-The core consists of 3 parts:
-
-**The `pyfaf` library**
+The core consists of 2 parts:
 
 **Storage**
 
-A relational database + filesystem storage for large data. This has already been implemented and seems to be generic enough to be easily reused.
+A storage combining a relational database and a filesystem storage has been designed. The database is an entry point holding all the relational data. An object in the database may have one or more LOB-s (Large OBjects) associated with itself. Rather than being saved into the database, these will be written as files into a directory on the filesystem, but still identified by the primary key of the "parent" database object. Although modern database engines also support saving large files into the database (as BLOB/CLOB), this brings two major problems: performance and the difficulty of accessing the file by other applications.
+
+**The pyfaf library**
+
+A python library providing basic operations (loading plugins, parsing command line arguments, uReport processing, ...) and providing an API for accessing the storage.
 
 ### WebUI
 Simplistic, with two basic ideas
-* _Developer experience_ - as many information about the problems as possible
-* _Manager experience_ - priorities, graaaaaphs :)
-
-A basic implementation is finished & working, but it can definitely be improved.
+* _Developer_ - get as many information about the problems as possible, distinguish important problems
+* _Manager_ - graphs & stats
 
 ### Plugins
-Plugins are python scripts with well defined API. There is no plan to add support for different programming languages. If you really want to use something custom, you can always do that and create minimalistic python bindings.
-
-There are few open problems:
-* Should the plugins be python modules or classes?
-* Should the plugins have full access to the storage?
-* How to easily install & uninstall plugins?
+Plugins are **python** classes with well defined API. There is no plan to add support for other programming languages. If you really want to use something custom, you can always do that and create minimalistic python bindings.
 
 There are 5 types of plugins:
 
