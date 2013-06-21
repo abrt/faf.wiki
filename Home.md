@@ -2,11 +2,11 @@ FAF is a server application for tracking software problems. It is designed to ha
 
 FAF handles reports in [uReport](https://github.com/abrt/faf/wiki/uReport) format - a small JSON object describing the problem. This gives FAF the possibility to be pluginable in several ways - operating systems, problem types, software repositories etc. We are trying to keep the plugin API as straightforward as possible, to make the implementing of a new plugin simple and to encourage 3rd parties to write their own plugins.
 
-### Getting Started 
+### Get Started 
 
-- [Installing FAF](https://github.com/abrt/faf/wiki/Installation-Guide)
-- [Sending Patches](https://github.com/abrt/faf/wiki/Sending-Patches)
-- [Reporting a bug](https://github.com/abrt/faf/issues/new)
+- [Install FAF](https://github.com/abrt/faf/wiki/Installation-Guide)
+- [Send Patches](https://github.com/abrt/faf/wiki/Sending-Patches)
+- [Report a bug](https://github.com/abrt/faf/issues/new)
 
 ### Development
 
