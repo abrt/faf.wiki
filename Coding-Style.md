@@ -11,7 +11,7 @@ This is still being designed, RFEs are welcome.
 * Use `FafError` or its subclass when raising an exception related to faf.
 * For strings, use double quotes rather than single quotes - `"string"` rather than `'string'`.
 * Use `__all__` for exporting functions and constants from modules.
-* Use docstrings for functions and methods for all exported methods and constants.
+* Use docstrings for all functions, exported methods and constants.
 * Executables should be minimal. Most of the code should be present in core module so it's possible to test and reuse it easily.
 
 # Comment style
