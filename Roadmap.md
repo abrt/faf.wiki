@@ -41,6 +41,7 @@
 - Support Red Hat Bugzilla
 - Support clustering and creating problems
 - Support self-replication
+- Support knowledgebase
 - Accept uReports via webUI
 - Start writing unit tests
 - Start writing an integration testsuite
