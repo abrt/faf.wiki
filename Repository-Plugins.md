@@ -19,7 +19,7 @@ Each plugin should override the following methods:
 }
 ```
 
-All registered repository types are loaded into a dictionary `pyfaf.repos.repo_types` where the lowercased class name is used as key and and the actual plugin class as value (unlike other plugins, repositories do not instanciate the class and do not require the `name` attribute):
+All registered repository types are loaded into a dictionary `pyfaf.repos.repo_types` where the lowercased class name is used as key and and the actual plugin class as value (unlike other plugins, repositories do not instantiate the class and do not require the `name` attribute):
 
 ```
 >>> pyfaf.repos.repo_types
