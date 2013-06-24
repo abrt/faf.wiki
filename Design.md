@@ -1,13 +1,13 @@
 # Design
 
-## Original design (FAF 0)
+## FAF 0 (Original design)
 You can see the original design document here: https://github.com/abrt/abrt/blob/master/doc/project/abrt.pdf?raw=true. There are several problems with the original design:
 * New problem types are appearing, they can not be easily added. All the problems are processed by the same logic at the moment.
 * Even non-linux operating systems need to be somehow handled (see OS plugins below).
 * The whole service is more or less a monolithic app (even though in theory it should not be, the implementation is). The deployment and maintenance is not an easy job at all.
 * Although the design is OS-independent, the implementation is based on Fedora workflows. Adding support for another OS requires changes throughout the whole system.
 
-## New pluginable architecture (FAF 1)
+## FAF 1 (Pluginable architecture)
 The new pluginable architecture comes hand-in-hand with the design of uReport2 (see https://github.com/abrt/faf/wiki/uReport). The basic idea is that the core is just a "glue" operating the plugins, which contain the main logic.
 
 ### The core
