@@ -67,8 +67,8 @@
 **Priority:** Medium
 
 
-## Automatically file bug reports for hot problems
-**Goal:** Identify hot problems and file the bug reports as soon as a problem becomes hot<br />
+## Automatically file bug reports
+**Goal:** Identify hot problems and file the bug reports as soon as a problem becomes hot or gets fixed<br />
 **Delivery:** Unknown<br />
 **Priority:** Medium
 
