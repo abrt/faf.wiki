@@ -51,7 +51,7 @@
 
 
 ## Refactor WebUI
-**Goal:** Improve the maintainability of WebUI<br />
+**Goal:** Improve the maintainability of WebUI codebase<br />
 **Delivery:** Unknown<br />
 **Priority:** High
 
@@ -75,7 +75,7 @@
 
 
 ## Support interaction between different instances
-**Goal:** Implement a protocol which enables different instances to interact and virtually share storage
+**Goal:** Implement a protocol which enables different instances to interact and virtually share storage<br />
 **Delivery:** Unknown<br />
 **Priority:** Low
 
