@@ -33,8 +33,8 @@ Then you need to download components for the releases. This is handled by `pull-
 Next you need to download packages from previously defined repositories using the `reposync` action. This may take quite a while depending on the size of repositories.<br />
 `$ sudo -u faf faf reposync`<br /><br />
 8. **Ready to save reports**<br />
-Now the system is ready for saving reports. Incoming uReport files placed at `/var/spool/faf/reports/incoming` can be saved by calling `save-reports` action.
-`$ sudo -u faf faf save-reports`
+Now the system is ready for saving reports. Incoming uReport files placed at `/var/spool/faf/reports/incoming` can be saved by calling `save-reports` action.<br />
+`$ sudo -u faf faf save-reports`<br />
 This iterates through all the incoming reports. If the report is valid it is saved into storage and the file is moved to `/var/spool/faf/reports/saved`. Otherwise the file is moved to `/var/spool/faf/reports/deferred`.<br /><br />
 9. **WebUI**<br />
 If you have installed the webUI, Apache configs should be placed to the correct directory and you only need to (re)start Apache, which will start the webUI at `http://localhost/faf/`.
