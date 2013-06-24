@@ -1,46 +1,85 @@
 # Roadmap
-Draft
 
-## Stage 1
-Before starting the implementation
+## Beta 1
+**Goal:** Implement an installable version with basic functionality<br />
+**Delivery:** end of June 2013
 
-* Finish design
-* Agree on coding style
-* Agree on commit process
-* Rename the project
+- Implement the core functionality: loading plugins, helper functions, common logging
+- Implement uReport2 support and uReport1 converter
+- Create the `faf` executable extending its functionality based on action plugins
+- Support yum repositories
+- Support Fedora operating system as client
+- Support Fedora 18+ and RHEL6+ as host
+- Support kerneloops
+- Support coredumps
+- Support unhandled python exceptions
+- Support saving reports
+- Port the old webUI for showing data
+- Implement an install script that pre-fills the database
+- Write an install guide
+- Extend the wiki
+- Send an announce to everybody interested
 
-## Stage 2
-Achieve a maintainable application with the same functionality as the former implementation
+**Postponed:**
+- Support retracing
+- Design Bug Tracker Plugin API
+- Support Red Hat Bugzilla
+- Support clustering and creating problems
 
-* Rework git directory structure
-* Change the SPEC to follow https://github.com/abrt/faf/wiki/Packaging
-* Create control scripts
-* - Create controller binary
-* - `save-reports`
-* - `create-problems`
-* - `pull-os-metadata`
-* - `pull-packages`
-* - `pull-bugs`
-* - `report`
-* Create problem plugins
-* - Common superclass
-* - Binary (at the moment USERSPACE in faf, CCpp in ABRT)
-* - Python
-* - Kerneloops
-* Create operating system plugins
-* - Common superclass
-* - Fedora
-* - openSUSE
-* Create bug tracker plugins
-* - Common superclass
-* - RHBZ
-* - faf
-* - kerneloops
+**Retreated:**
+- Support koji as repository (Seems to be an overkill, yum works fine)
 
-## Stage 3
-Push it forward, not really structured, just some ideas:
-* Add more distributions
-* Add more problem types
-* Convince people to use it :)
-* Incorporate some knowledgebase
-* Cross-distro patch backporting? (uh!)
+
+## Beta 2
+**Goal:** Reach the functionality of `master` branch an replace the FAF 0 [public instance](https://retrace.fedoraproject.org/faf/summary/)<br />
+**Delivery:** TBD
+
+- Gather RFEs based on Beta 1
+- Support retracing
+- Support uReport attachments
+- Design Bug Tracker Plugin API
+- Support Red Hat Bugzilla
+- Support clustering and creating problems
+- Support self-replication
+- Accept uReports via webUI
+- Start writing unit tests
+- Start writing an integration testsuite
+- Write man pages for all actions
+- Extend the wiki
+- Send an announce to everybody interested
+
+
+## Refactor WebUI
+**Goal:** Improve the maintainability of WebUI<br />
+**Delivery:** Unknown<br />
+**Priority:** High
+
+
+## Extend WebUI
+**Goal:** Reflect user requirements gathered during last months into WebUI<br />
+**Delivery:** Unknown<br />
+**Priority:** High
+
+
+## Support openSUSE
+**Goal:** Be able to collect reports from openSUSE<br />
+**Delivery:** Unknown<br />
+**Priority:** Medium
+
+
+## Automatically file bug reports for hot problems
+**Goal:** Identify hot problems and file the bug reports as soon as a problem becomes hot<br />
+**Delivery:** Unknown<br />
+**Priority:** Medium
+
+
+## Support interaction between different instances
+**Goal:** Implement a protocol which enables different instances to interact and virtually share storage
+**Delivery:** Unknown<br />
+**Priority:** Low
+
+
+## Obsolete Retrace Server
+**Goal:** Implement the functionality of Retrace Server on top of FAF Storage<br />
+**Delivery:** Unknown<br />
+**Priority:** Low
