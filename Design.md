@@ -69,6 +69,7 @@ Different types of repositories may be considered:
 * Open Build Service 
 * Eclipse
 * Gnome Extensions
+* JBoss community repos
 * ...
 
 See https://github.com/abrt/faf/wiki/Repository-Plugins for information about the API.
