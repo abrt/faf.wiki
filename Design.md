@@ -8,7 +8,7 @@ You can see the original design document here: https://github.com/abrt/abrt/blob
 * Although the design is OS-independent, the implementation is based on Fedora workflows. Adding support for another OS requires changes throughout the whole system.
 
 ## FAF 1 (Pluginable architecture)
-The new pluginable architecture comes hand-in-hand with the design of uReport2 (see https://github.com/abrt/faf/wiki/uReport). The basic idea is that the core is just a "glue" operating the plugins, which contain the main logic.
+The new pluginable architecture comes hand-in-hand with the design of [uReport2](https://github.com/abrt/faf/wiki/uReport#ureport2). The basic idea is that the core is just a "glue" operating the plugins, which contain the main logic.
 
 ### The core
 The core consists of 2 parts:
