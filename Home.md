@@ -12,6 +12,7 @@ FAF handles reports in [uReport](https://github.com/abrt/faf/wiki/uReport) forma
 
 - [Design](https://github.com/abrt/faf/wiki/Design)
 - [Roadmap](https://github.com/abrt/faf/wiki/Roadmap)
+- [Join our mailing list](https://lists.fedorahosted.org/mailman/listinfo/crash-catcher) <<crash-catcher@lists.fedorahosted.org>>
 
 ### Authors
 
