@@ -19,7 +19,7 @@ The majority of FAF is controlled by the script `faf` followed by the name of ac
 The action `init` is designed to create all required tables, fill them by pre-defined constants and enable all installed plugins. Become `faf` user and execute `faf init` command. One of the ways to do this is to use `sudo` command:<br />
 `$ sudo -u faf faf init`<br /><br />
 6. **Add repository definitions**<br />
-In order to process reports, FAF needs to have access to the packages reports are filed against. FAF gets these packages from standard package repositories. You need to define the repositories that FAF should use. The `repoadd` and `repoimport` actions are handling this.
+In order to process reports, FAF needs to have the packages downloaded in its storage. FAF gets these packages from standard package repositories. You need to define the repositories that FAF should use. The `repoadd` and `repoimport` actions are handling this.
 `$ sudo -u faf faf repoadd f18 yum http://dl.fedoraproject.org/pub/fedora/linux/releases/18/Everything/x86_64/os/`<br /><br />
 You can use `$release` and `$basearch` variables in the repository definition. To make these expand correctly, you also need to assign your repository with an operating system and architecture with the `repoassign` action.
 `$ sudo -u faf faf repoadd fedora_repo yum http://dl.fedoraproject.org/pub/fedora/linux/releases/$releasever/Everything/$basearch/os/`
