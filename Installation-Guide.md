@@ -13,7 +13,7 @@ Other systems may also work, but have not been tested. These can build the packa
 `$ git clone git://github.com/abrt/faf && cd faf && git checkout new && ./autogen.sh && ./configure && make rpm`<br /><br />
 `$ make install` from git may work, but has not been tested either.<br /><br />
 4. **Configure FAF**<br />
-Open `/etc/faf/faf.conf` and edit `ConnectString` option within `Storage` section to reflect your actual database connection details. The connect string follows RFC1738 format: `driver://user:password@host/database`.<br /><br />
+Open `/etc/faf/faf.conf` and edit `ConnectString` option within `Storage` section to reflect your actual database connection details. The connect string follows RFC1738 format: `driver://user:password@host:port/database`.<br /><br />
 5. **Initialize FAF**<br />
 The majority of FAF is controlled by the script `faf` followed by the name of action. The `faf` script should always be executed with both user and group `faf`.<br /><br />
 The action `init` is designed to create all required tables, fill them by pre-defined constants and enable all installed plugins. Become `faf` user and execute `faf init` command. One of the ways to do this is to use `sudo` command:<br />
