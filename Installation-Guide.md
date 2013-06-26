@@ -9,6 +9,8 @@ At the moment there is no way for FAF to work properly with SELinux in enforcing
 FAF requires a working relational database such as PostgreSQL. If not already done, [set up a database for FAF](https://github.com/abrt/faf/wiki/Set-Up-a-Database-for-FAF) and install the appropriate python connector package (e.g. `python-psycopg2`).<br /><br />
 3. **Install FAF**<br />
 The preferred way of installing FAF is from packages. At the moment only RPM is supported. There are pre-built packages available for [Fedora 18](http://mtoman.fedorapeople.org/faf/fedora/faf.repo), [Fedora 19](http://mtoman.fedorapeople.org/faf/fedora/faf.repo), [Fedora rawhide](http://mtoman.fedorapeople.org/faf/fedora/faf.repo) and [EPEL 6](http://mtoman.fedorapeople.org/faf/epel/faf.repo). These were tested on the appropriate systems.<br /><br />
+Note: At the moment you probably want to install all FAF parts, so use<br />
+`# yum install "faf-*"`<br /><br />
 Other systems may also work, but have not been tested. These can build the packages directly from the git repository:
 `$ git clone git://github.com/abrt/faf && cd faf && git checkout new && ./autogen.sh && ./configure && make rpm`<br /><br />
 `$ make install` from git may work, but has not been tested either.<br /><br />
