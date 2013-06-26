@@ -6,7 +6,7 @@ The guide will focus on Fedora operating system as it is the only one supported 
 1. **Switch SELinux to permissive mode**<br />
 At the moment there is no way for FAF to work properly with SELinux in enforcing mode.<br /><br />
 2. **Set up a database**<br />
-FAF requires a working relational database such as MySQL or PostgreSQL. If not already done, [set up a database for FAF](https://github.com/abrt/faf/wiki/Set-Up-a-Database-for-FAF) and install the appropriate python connector package (e.g. `MySQL-python` or `python-psycopg2`).<br /><br />
+FAF requires a working relational database such as PostgreSQL. If not already done, [set up a database for FAF](https://github.com/abrt/faf/wiki/Set-Up-a-Database-for-FAF) and install the appropriate python connector package (e.g. `python-psycopg2`).<br /><br />
 3. **Install FAF**<br />
 The preferred way of installing FAF is from packages. At the moment only RPM is supported. There are pre-built packages available for Fedora 18, Fedora 19 and EPEL 6: `http://somerepo/`. These were tested on the appropriate systems.<br /><br />
 Other systems may also work, but have not been tested. These can build the packages directly from the git repository:
