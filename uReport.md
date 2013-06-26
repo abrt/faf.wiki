@@ -340,7 +340,7 @@ Examples:
       {
         "file_name": "/usr/lib/python2.7/site-packages/pyfaf/storage/__init__.py", 
         "file_line": 213, 
-        "line_contents": "self._db = create_engine(config[\"storage.connectstring\"])", 
+        "line_contents": "self._db = create_engine(config['storage.connectstring'])", 
         "function_name": "__init__"
       }, 
       {
