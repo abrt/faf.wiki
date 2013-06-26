@@ -7,7 +7,7 @@ If you are using a database engine not mentioned here and you would like to add 
 Only Fedora 18, 19 and RHEL/CentOS/Scientific 6 were tested. You may need to use equivalent alternatives when using a different system.
 
 ## PostgreSQL
-PostgreSQL is the preferred database engine. You need to install `postgresql-server`, `postgresql` and `python-psycopg2` packages:<br />
+PostgreSQL is the preferred (and best tested) database engine. You need to install `postgresql-server`, `postgresql` and `python-psycopg2` packages:<br />
 `# yum install postgresql-server postgresql python-psycopg2`<br />
 Next you need to initialize the postgresql database:<br />
 `# service postgresql initdb`<br />
