@@ -5,13 +5,13 @@ FAF handles reports in [uReport](https://github.com/abrt/faf/wiki/uReport) forma
 ### Get Started 
 
 - [Install FAF](https://github.com/abrt/faf/wiki/Installation-Guide)
-- [Send Patches](https://github.com/abrt/faf/wiki/Sending-Patches)
 - [Report a bug](https://github.com/abrt/faf/issues/new)
 
 ### Development
 
 - [Design](https://github.com/abrt/faf/wiki/Design)
 - [Roadmap](https://github.com/abrt/faf/wiki/Roadmap)
+- [Send Patches](https://github.com/abrt/faf/wiki/Sending-Patches)
 - [Join our mailing list](https://lists.fedorahosted.org/mailman/listinfo/crash-catcher) <<crash-catcher@lists.fedorahosted.org>>
 
 ### Authors
