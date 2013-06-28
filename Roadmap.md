@@ -31,7 +31,7 @@
 
 
 ## Beta 2
-**Goal:** Reach the functionality of `master` branch an replace the FAF 0 [public instance](https://retrace.fedoraproject.org/faf/summary/)<br />
+**Goal:** Reach the functionality of `master` branch and replace the FAF 0 [public instance](https://retrace.fedoraproject.org/faf/summary/)<br />
 **Delivery:** TBD
 
 - Gather RFEs based on Beta 1
