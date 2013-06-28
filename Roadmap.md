@@ -37,6 +37,7 @@
 - Gather RFEs based on Beta 1
 - Support retracing
 - Support uReport attachments
+- Design mapping of packages into components
 - Design Bug Tracker Plugin API
 - Support Red Hat Bugzilla
 - Support clustering and creating problems
