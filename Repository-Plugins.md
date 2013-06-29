@@ -1,5 +1,3 @@
-# Repository Plugins
-
 Every Repository Plugin must subclass `pyfaf.repos.Repo` class directly. The file containing the class should be placed into `$PYTHONDIR/pyfaf/repos/` directory, its name should not start with an underscore `_` and it should have `.py` extension. This will trigger an automatic import and register the plugin.
 
 Each plugin should override the following methods:
