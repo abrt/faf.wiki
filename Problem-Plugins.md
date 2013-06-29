@@ -1,5 +1,3 @@
-# Problem Plugins
-
 Every Problem Plugin must subclass `pyfaf.problemtypes.ProblemType` class directly. The file containing the class should be placed into `$PYTHONDIR/pyfaf/problemtypes/` directory, its name should not start with an underscore `_` and it should have `.py` extension. This will trigger an automatic import and register the plugin.
 
 Each Problem Plugin needs to have a `name` attribute, which is a short identifier of the plugin, should be lowercase and with no spaces (it will also be used as command line identifier of the problem type). It also needs a `nice_name` attribute, which is the full description as it should be shown to end users.
