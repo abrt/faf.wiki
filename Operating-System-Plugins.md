@@ -1,5 +1,3 @@
-# Operating System Plugins
-
 Every Operating System Plugin must subclass `pyfaf.opsys.System` class directly. The file containing the class should be placed into `$PYTHONDIR/pyfaf/opsys/` directory, its name should not start with an underscore `_` and it should have `.py` extension. This will trigger an automatic import and register the plugin.
 
 Each Operating System Plugin needs to have a `name` attribute, which is a short identifier of the plugin, should be lowercase and with no spaces (it will also be used as command line identifier of the operating system). It also needs a `nice_name` attribute, which is the full name as it should be shown to end users.
