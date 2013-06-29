@@ -1,7 +1,3 @@
-# Coding Style
-
-This is still being designed, RFEs are welcome.
-
 * Follow [PEP 8](http://www.python.org/dev/peps/pep-0008/)
 * All code should be Python 3 compliant
 * Use 4 spaces for indentation, do not use tabs
