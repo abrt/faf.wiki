@@ -1,5 +1,3 @@
-# Set Up a Database for FAF
-
 This guide will show you how to set up a database for FAF from scratch if you are not familiar with any of the database engines. If you need an advanced database setup, you most probably know how to do it. The only requirements on FAF side are a read-write database and an appropriate RFC1738-formatted URL in `/etc/faf/faf.conf` (`Storage` section, `ConnectString` option).
 
 If you are using a database engine not mentioned here and you would like to add a simplistic setup guide, feel free to ping us so that we can add it.
