@@ -1,5 +1,3 @@
-# Tracking Upstream Projects
-
 This is still being designed, RFEs are welcome.
 
 In order to acheive the goal of being OS-independent, the system needs to track something that is common throughout all the operating systems. After a few discussions, it seems that the only common thing are the upstream sources. That's why faf should consider each upstream tarball a separate project. A package in a Linux distribution may be consisting of several upstream projects, some application may even ship embedded versions of libraries (e.g. gtk or Qt).
