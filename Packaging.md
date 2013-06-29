@@ -1,12 +1,11 @@
-# Packaging
-
-This is still being designed, RFEs are welcome.
-
 ## Core
 * faf
-* faf-hub
-* faf-worker
-* faf-client
+
+## WebUI
+* faf-webui
+* faf-webui-flot
+* faf-webui-bootstrap
+* faf-webui-select2
 
 ## Bug Tracker Plugins
 * faf-bugtracker-rhbz
@@ -17,15 +16,15 @@ This is still being designed, RFEs are welcome.
 * ...
 
 ## OS Plugins
-* faf-os-fedora
-* faf-os-debian
-* faf-os-opensuse
-* faf-os-freebsd
-* faf-os-android
+* faf-opsys-fedora
+* faf-opsys-debian
+* faf-opsys-opensuse
+* faf-opsys-freebsd
+* faf-opsys-android
 * ...
 
 ## Problem Plugins
-* faf-problem-binary
+* faf-problem-coredump
 * faf-problem-kerneloops
 * faf-problem-python
 * faf-problem-java
@@ -33,3 +32,9 @@ This is still being designed, RFEs are welcome.
 * faf-problem-eclipse
 * faf-problem-jboss
 * ...
+
+## Action Plugins
+* faf-action-repo
+* faf-action-pull-components
+* faf-action-pull-releases
+* faf-action-arch
