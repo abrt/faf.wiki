@@ -1,5 +1,3 @@
-# Roadmap
-
 ## Beta 1
 **Goal:** Implement an installable version with basic functionality<br />
 **Delivery:** end of June 2013
