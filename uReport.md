@@ -1,4 +1,3 @@
-# uReport
 uReport (microreport) is a JSON object representing a problem: binary crash, kerneloops, SELinux AVC denial... The report is expected to be completely anonymous (see below). The object contains a numeric field `ureport_version`, which defines the expected contents. If the field is missing, the version is considered 0.
 
 ## Anonymity
