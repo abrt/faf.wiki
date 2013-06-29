@@ -1,5 +1,3 @@
-# Sending patches
-
 We are happy to accept patches. To make the processing as simple and straightforward as possible, please consider the following:
 * Send patches to `crash-catcher@lists.fedorahosted.org`
 * Follow the [coding style](https://github.com/abrt/faf/wiki/Coding-Style)
