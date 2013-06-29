@@ -1,5 +1,3 @@
-# Design
-
 ## FAF 0 (Original design)
 You can see the original design document here: https://github.com/abrt/abrt/blob/master/doc/project/abrt.pdf?raw=true. There are several problems with the original design:
 * New problem types are appearing, they can not be easily added. All the problems are processed by the same logic at the moment.
