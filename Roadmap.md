@@ -30,7 +30,7 @@
 
 ## Beta 2
 **Goal:** Reach the functionality of `master` branch and replace the FAF 0 [public instance](https://retrace.fedoraproject.org/faf/summary/)<br />
-**Delivery:** TBD
+**Delivery:** End of August 2013
 
 - Gather RFEs based on Beta 1
 - Support retracing
