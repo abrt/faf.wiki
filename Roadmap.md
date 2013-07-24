@@ -32,22 +32,26 @@
 **Goal:** Reach the functionality of `master` branch and replace the FAF 0 [public instance](https://retrace.fedoraproject.org/faf/summary/)<br />
 **Delivery:** End of August 2013
 
+**Done:**
+- Support clustering and creating problems
+- Support knowledgebase
+- Accept uReports via webUI
+- Start writing unit tests
+
+**ToDo:**
 - Gather RFEs based on Beta 1
 - Support retracing
 - Support uReport attachments
 - Design mapping of packages into components
 - Design Bug Tracker Plugin API
 - Support Red Hat Bugzilla
-- Support clustering and creating problems
-- Support self-replication
-- Support knowledgebase
-- Accept uReports via webUI
-- Start writing unit tests
-- Start writing an integration testsuite
-- Write man pages for all actions
-- Extend the wiki
 - Send an announce to everybody interested
+- Write man pages for all actions (or somehow generate them)
+- Extend the wiki
 
+**Nice to have:**
+- Support self-replication
+- Start writing an integration testsuite
 
 ## Refactor WebUI
 **Goal:** Improve the maintainability of WebUI codebase<br />
