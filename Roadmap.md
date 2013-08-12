@@ -33,15 +33,15 @@
 **Delivery:** End of August 2013
 
 **Done:**
+- Gather RFEs based on Beta 1
 - Support clustering and creating problems
 - Support knowledgebase
 - Accept uReports via webUI
 - Start writing unit tests
-
-**ToDo:**
-- Gather RFEs based on Beta 1
 - Support retracing
 - Support uReport attachments
+
+**ToDo:**
 - Design mapping of packages into components
 - Design Bug Tracker Plugin API
 - Support Red Hat Bugzilla
