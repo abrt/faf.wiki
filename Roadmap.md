@@ -30,7 +30,7 @@
 
 ## Beta 2
 **Goal:** Reach the functionality of `master` branch and replace the FAF 0 [public instance](https://retrace.fedoraproject.org/faf/summary/)<br />
-**Delivery:** End of August 2013
+**Delivery:** End of September 2013 (delayed by 1 month)
 
 **Done:**
 - Gather RFEs based on Beta 1
@@ -40,9 +40,9 @@
 - Start writing unit tests
 - Support retracing
 - Support uReport attachments
+- Design mapping of packages into components
 
 **ToDo:**
-- Design mapping of packages into components
 - Design Bug Tracker Plugin API
 - Support Red Hat Bugzilla
 - Send an announce to everybody interested
