@@ -3,7 +3,7 @@ An instance of FAF 0 (old FAF) is running and accepting uReports. The goal is to
 Even though FAF 0 and FAF 1 share the majority of storage backend, there are a few differences that need to be considered:<br />
 * FAF 1 saves more information than FAF 0.
 * FAF 1 internally operates on uReport2. As there are many clients still sending uReport1, a mechanism converting between versions is implemented, however uReport1 usually contains less information and thus some properties/values may be lost.
-* FAF 1 does not implement all the functionality that FAF 0 has. There are many dead tools in FAF 0 (either broken or not used them for a long time). These were not ported and probably will never be - unless somebody shows interest.
+* FAF 1 does not implement all the functionality that FAF 0 has. There are many dead tools in FAF 0 (either broken or not used for a long time). These were not ported and probably will never be - unless somebody shows interest.
 * FAF 1 is not able to interact with Koji in any way. FAF 0 uses Koji as a source of builds and packages. This functionality has been intentionally retired and FAF 1 uses YUM repositories instead.
 
 ### Plan
