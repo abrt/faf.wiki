@@ -380,3 +380,15 @@ Examples:
   }
 }
 ```
+
+## uReport attachment
+
+Currently used to attach Bugzilla ticket number to previously reported uReport identified by `bthash`.
+
+```
+{
+  "type": "RHBZ",
+  "bthash": "5f6632d75fd027f5b7b410787f3f06c6bf73eee6",
+  "data": 123456
+}
+```
