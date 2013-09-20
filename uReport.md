@@ -389,6 +389,6 @@ Currently used to attach Bugzilla ticket number to previously reported uReport i
 {
   "type": "RHBZ",
   "bthash": "5f6632d75fd027f5b7b410787f3f06c6bf73eee6",
-  "data": 123456
+  "data": "123456"
 }
 ```
