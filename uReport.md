@@ -113,7 +113,7 @@ Example:
                                        "release": "2.fc16",
                                        "epoch": 0,
                                        "architecture": "noarch" } },
-      "kernel_taint_state": "G    B      ",
+      "kernel_taint_state": "G    B      "
     }
 ```
 
