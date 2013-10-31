@@ -35,6 +35,8 @@ The releases will be appended to the `nice_name` to identify operating system re
   },
 }
 ```
+- `get_build_candidates(self, db)` - Get builds that are not yet assigned to a component, but are candidates for the current operating system. You get `db` - the `pyfaf.storage.Database` object through which you can query the storage.<br /><br />
+- `check_pkgname_match(self, packages, parser)` - Verify whether a package in uReport matches the given knowledgebase rule. You get `packages` - the `ureport["packages"]` sub-object and `parser` - `_sre.SRE_Pattern` (created by `re.compile(pattern)`).
 
 All registered operating systems are loaded into a dictionary `pyfaf.opsys.systems` where the `name` attribute is used as key and and the actual plugin instance as value:
 
