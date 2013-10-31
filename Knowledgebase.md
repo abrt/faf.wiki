@@ -7,7 +7,7 @@ A solution is the hint sent to the user when the report matches some knowledgeba
 * **Cause** - Short summary of what caused the problem
 * **URL** *(optional)* - URL where more relevant information can be found
 * **Text note** - Plain-text explanation of what happend, an advice or anything else that should be shown to the client.
-* **HTML note** - Same as above, but HTML-formatted
+* **HTML note** *(optional)* - Same as above, but HTML-formatted
 
 Solutions are managed by `kbsoladd` and `kbsolshow` actions.
 
