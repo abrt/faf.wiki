@@ -128,18 +128,18 @@ The format of uReport2 is derived from the new pluginable model of FAF project. 
 ### Supported fields
 * `ureport_version` _(int)_ must be set to `2` in order to be parsed and processed by uReport2 workflow
 * `problem` _(obj)_ problem, passed to Problem plugin
-* * `type` _(string)_ must match to the `name` of any installed Problem plugin
-* * anything else
+  * `type` _(string)_ must match to the `name` of any installed Problem plugin
+  * anything else
 * `os` _(obj)_ operating system - passed to OS plugin
-* * `name` _(string)_ must match the `name` of any installed OS plugin
-* * `version` _(string)_ must match to the version in storage
-* * `arch` _(string)_ CPU architecture
-* * anything else
+  * `name` _(string)_ must match the `name` of any installed OS plugin
+  * `version` _(string)_ must match to the version in storage
+  * `arch` _(string)_ CPU architecture
+  * anything else
 * `packages` _(list)_ list of affected packages, the nature of "package" is defined by the OS plugin
 * `reason` _(string)_ a short (human-readable) message describing what happend
 * `reporter` _(obj)_ identification of the client application
-* * `name` _(string)_
-* * `version` _(string)_
+  * `name` _(string)_
+  * `version` _(string)_
 
 Examples:
 ```
