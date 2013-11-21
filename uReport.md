@@ -256,47 +256,6 @@ Examples:
 {
   "ureport_version": 2,
 
-  "problem" = {
-    "type": "eclipse",                 # problem plugin
-
-    "plugin_name": "Testing plugin",
-    "class_name": "TestingPlugin",
-    "exception": "UnresponsivePluginException",
-
-    "backtrace": {
-       ...
-     }
-  },
-
-  "os": {                             # OS plugin
-    "name": "windows",
-    "version": "7",
-    "arch": "i386",
-    "service_pack": 1,
-    "antivirus": "nod32",
-    "uptime": 249200
-  },
-
-  "packages": [
-    {
-      "name": "eclipse",
-      "version": "juno"
-    }
-  ],
-
-  "reason": "Plugin unresponsive for 60 seconds",
-
-  "reporter": {
-    "name": "Eclipse Problem Reporter",
-    "version": "1.0.0"
-  }
-}
-```
-
-```
-{
-  "ureport_version": 2,
-
   "reason": "ImportError in /usr/bin/faf:55", 
 
   "os": {
@@ -377,6 +336,48 @@ Examples:
   "reporter": {
     "version": "0.3", 
     "name": "satyr"
+  }
+}
+```
+
+Hypothetical uReport for Eclipse plugin:
+```
+{
+  "ureport_version": 2,
+
+  "problem" = {
+    "type": "eclipse",                 # problem plugin
+
+    "plugin_name": "Testing plugin",
+    "class_name": "TestingPlugin",
+    "exception": "UnresponsivePluginException",
+
+    "backtrace": {
+       ...
+     }
+  },
+
+  "os": {                             # OS plugin
+    "name": "windows",
+    "version": "7",
+    "arch": "i386",
+    "service_pack": 1,
+    "antivirus": "nod32",
+    "uptime": 249200
+  },
+
+  "packages": [
+    {
+      "name": "eclipse",
+      "version": "juno"
+    }
+  ],
+
+  "reason": "Plugin unresponsive for 60 seconds",
+
+  "reporter": {
+    "name": "Eclipse Problem Reporter",
+    "version": "1.0.0"
   }
 }
 ```
