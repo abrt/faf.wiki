@@ -36,7 +36,7 @@ As PostgreSQL defaults to `ident` authentication, which will map unix user names
 This is the default, so if you did not touch the default config at all, there is a high chance it will work without touching `/etc/faf/faf.conf`.
 
 ## MySQL / MariaDB
-Unlike their high popularity, FAF is not able to run on neither MySQL nor MariaDB at the moment. There are several engine-specific limitations that FAF does not respect (64K maximum row size, 768B maximum primary key size, and probably more of them). Although we would like to add the support, the issue has a quite low priority. Anybody interested in porting FAF to MySQL / MariaDB is welcome.
+Despite their high popularity, FAF is not able to run on neither MySQL nor MariaDB at the moment. There are several engine-specific limitations that FAF does not respect (64K maximum row size, 768B maximum primary key size, and probably more of them). Although we would like to add the support, the issue has a quite low priority. Anybody interested in porting FAF to MySQL / MariaDB is welcome.
 
 ## SQLite
 Although SQLite is the easiest to set up, it is only useful for debugging and hacking. It lacks critical features such as foreign keys or multiple user access, required for real deployments. The only thing you need to modify is `ConnectString` option in `Storage` section in `/etc/faf/faf.conf` file with the path to the database file - something like<br />
