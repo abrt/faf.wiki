@@ -1,5 +1,3 @@
-## This is a draft
-
 FAF includes an installer that helps to set up the stack as easily as possible. Unfortunately the installer is strongly focused on Fedora and its derivates and is unlikely to work with other distributions. In order to install FAF you need to:<br /><br />
 
 1. **Get the installer itself**<br />
