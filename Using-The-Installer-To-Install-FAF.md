@@ -22,8 +22,19 @@ For others you need to add the releases manually e.g. `faf releaseadd -o rhel --
 There are two possibilities to define components:<br />
  - Add them manually with `faf compadd`. This allows you to have a whitelist of "supported" components. uReports reported against an unsupported component will not be processed.
  - Set `CreateComponents = True` in the `uReport` section of `/etc/faf/faf.conf`. This will automatically create a new component in the storage whenever it is missing. This should however only be used in a safe environment, as spoofed uReports may easily fill the storage with fake components.<br /><br />
+If your component is written in C/C++ (or better - it produces coredump on crash and can be launched under GDB), you may want to enable retracing of symbols. For this you need the repositories with your application and the relevant debugging information. You can use `faf repoadd` in order to define such repositories and then `faf reposync` to pull all the packages into FAF storage. The `faf retrace` action finds the relevant debuginfos in storage, unpacks them and fills the function names, file names and line numbers.
 
 4. **Ready to go**<br />
 If everything goes well, the FAF WebUI runs at `http://localhost/faf`. Do not forget to open firewall port so that users from the network can start sending uReports.<br /><br />
 *Note:* The installer only installs a subset of FAF, you can always add the remaining features (more operating systems, new actions) by manually installing the `faf-$feature` package and running `faf init`.<br /><br />
 *Note:* There is currently a problem with Django dependencies installing the WebUI on EPEL 6. We will try to fix this ASAP.
+
+### Useful actions
+The following actions should be set to cron to be called on a regular basis:<br />
+- `faf save-reports` *(every few minutes)* - reports accepted via WebUI are not automatically processed. They are just stored to be batch-processed by this action.<br /><br />
+- `faf create-problems` *(a few times a day)* - combines similar reports into problems, generates "Hot Problems" and "Long-Term Problems".<br /><br />
+- `faf reposync` *(once a day)* - if you need to synchronize repositories for retracing.<br /><br />
+- `faf retrace` *(once a day)* - to apply the actual retracing if required. Caution, this can be quite - memory and CPU consuming if there are enough (100,000+) reports.<br /><br />
+`faf find-crashfn` *(once a day)* - after retracing the crash function is sometimes not obvious and not updated automatically, this actions tries harder to find it. It is also able to fix the "unknown function" fields in WebUI.<br /><br />
+- `faf archive-reports` *(once a day)* - packs reports into a tarball so that they 1) get compressed and do not occupy too much space, 2) do not waste inodes (every single report is saved as new file when accepted).<br /><br />
+- `faf pull-releases`, `faf pull-components`, `faf pull-associates` *(every few days)* - to automatically pull the given operating system metadata. This is only implemented for Fedora at the moment.<br /><br />
