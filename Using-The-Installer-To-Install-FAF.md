@@ -1,4 +1,6 @@
-FAF includes an installer that helps to set up the stack as easily as possible. Unfortunately the installer is strongly focused on Fedora and its derivates and is unlikely to work with other distributions. In order to install FAF you need to:<br /><br />
+FAF includes an installer that helps to set up the stack as easily as possible. Unfortunately the installer is strongly focused on Fedora and its derivates and is unlikely to work with other distributions. In order to install FAF you need to perform the following steps.<br /><br />
+*Note:* The installer only installs a subset of FAF, you can always add the remaining features (more operating systems, new actions) by manually installing the `faf-$feature` package and running `faf init`.<br /><br />
+*Note:* There is currently a problem with Django dependencies installing the WebUI on EPEL 6. We will try to fix this ASAP.
 
 1. **Get the installer itself**<br />
 There are pre-built packages for Fedora and EPEL:<br />
@@ -26,8 +28,6 @@ If your component is written in C/C++ (or better - it produces coredump on crash
 
 4. **Ready to go**<br />
 If everything goes well, the FAF WebUI runs at `http://localhost/faf`. Do not forget to open firewall port so that users from the network can start sending uReports.<br /><br />
-*Note:* The installer only installs a subset of FAF, you can always add the remaining features (more operating systems, new actions) by manually installing the `faf-$feature` package and running `faf init`.<br /><br />
-*Note:* There is currently a problem with Django dependencies installing the WebUI on EPEL 6. We will try to fix this ASAP.
 
 ### Useful actions
 The following actions should be set to cron to be called on a regular basis:<br />
