@@ -17,7 +17,7 @@ Run `abrt-server-install` as root. First of all you will be asked to pick a data
 The script will then check the state of your system and prepare a list of steps required to make FAF work properly. You will then be presented with the list asking for confirmation to execute the actions. After confirming, the installer will take care of everything automatically. This may take from a few seconds up to several minutes based on what actions are required.<br /><br />
 
 3. **Perform site-specific tweaks**<br />
-If you have picked to set up the database engine later, you need to update `ConnectString` in `Storage` section of `/etc/faf/faf.conf`. After fixing the config file, you need to run `faf init` as `faf` user.<br /><br />
+If you have picked to set up the database engine later, you need to update `ConnectString` in `Storage` section of `/etc/faf/faf.conf`. After fixing the config file, you need to run `faf init` as `faf` user (`sudo -u faf faf init`)<br /><br />
 To be able to receive uReports, you need to fill the database with operating system metadata - releases and components. These are mandatory parts of uReport that must match against the data in storage.<br />
 When using Fedora, `faf pull-releases -o fedora` and `faf pull-components -o fedora` will connect to Fedora services and pull the data automatically.<br />
 For others you need to add the releases manually e.g. `faf releaseadd -o rhel --opsys-release 7.0 -s UNDER_DEVELOPMENT`.<br />
