@@ -45,8 +45,9 @@ Content-Type: application/json
 }
 ------------------------158cd5d5f4ca87bc--
 ```
-
+<br /><br />
 **2) Response**
+
 If the `Accept` header in the request specified `application/json`, the response body will be a JSON object. Several response types are possible:
 * **Error**<br />
 The HTTP status code will be `4**` and the JSON object will contain a single element named `error`, with the error message. Example:
@@ -99,3 +100,10 @@ The HTTP status code will be `202 ACCEPTED` and the JSON object will contain an 
   ]
 }
 ```
+
+### Getting report/problem ID from hash
+
+Having the hash of a report obtained e.g. when uploading a report against a valid component (see above), one may want to get to the actual report ID / problem ID. For this the client must send a `GET` request to `$BASEURL/reports/bthash/$HASH/` or `$BASEURL/problems/bthash/$HASH/`.
+
+If the hash matches a report/problem on the server, the HTTP response will contain `302 Found` status code and `Location` header pointing to the URL of the report/problem. The ID is easily parseable from the URL.<br />
+If the hash does not match any report/problem, the HTTP response will contain `404 Not Found` status code.
