@@ -156,7 +156,7 @@ Every component in the `comps` attribute is in the form `[name, count, percentag
 
 `$BASEURL/summary/$RELEASES/$COMPONENTS/$DURATION/`
 
-* `$RELEASES` may be `*` to select all OS releases, or specify a comma separated list of release name stubs, e.g. `fedora-20,fedora-19`
+* `$RELEASES` may be `*` to select all OS releases, or specify a comma separated list of release name slugs, e.g. `fedora-20,fedora-19`
 * `$COMPONENTS` may be `*` to select all components, or specify a comma separated list of component names
 * `$DURATION` may be `*` to select all-time summary, `d` to select 14 days summary, `w` to select 8 weeks summary or `m` to select 12 months summary
 
