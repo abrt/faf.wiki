@@ -1,7 +1,5 @@
 **Note:** The HTTP API is quite limited at the moment as it only contains the functionality necessary for a single use case - a stand-alone server for one Linux distribution. As more use cases likely to be implemented in the future, it is planned to extend the API heavily.
 
-The HTTP API provides two basic operations:
-
 ### Accepting uReport
 
 **1) Request**
@@ -107,3 +105,146 @@ Having the hash of a report obtained e.g. when uploading a report against a vali
 
 If the hash matches a report/problem on the server, the HTTP response will contain `302 Found` status code and `Location` header pointing to the URL of the report/problem. The ID is easily parseable from the URL.<br />
 If the hash does not match any report/problem, the HTTP response will contain `404 Not Found` status code.
+
+### Report statistics
+
+**1) Request**
+
+* The request MUST use GET method.
+* In order to receive a machine parseable response the request MUST contain `Accept` header and must accept `application/json` MIME type (otherwise the response will be HTML).
+
+**2) Resources**
+
+`$BASEURL/stats/today/`, `$BASEURL/stats/yesterday/`, `$BASEURL/stats/last_week/`, `$BASEURL/stats/last_month/`, `$BASEURL/stats/last_year/`, `$BASEURL/stats/date/$YYYY/`, `$BASEURL/stats/date/$YYYY/$mm/`, `$BASEURL/stats/date/$YYYY/$mm/$dd/`, `$BASEURL/stats/daterange/$YYYY-mm-dd/$YYYY-mm-dd/`
+
+**3) Response**
+
+If the `Accept` header in the request specified `application/json`, the response body will be a JSON object.
+
+Example:
+```
+$ curl -H "Accept: application/json" http://localhost/faf/stats/date/2014/07/15/
+{
+  "total":224,
+  "to":"2014-07-16",
+  "since":"2014-07-15",
+  "releases":[
+    {
+      "release":"Fedora 20",
+      "comps":[["kernel",195,87],["virtuoso-opensource",12,5],["gvfs",4,1],["tracker",3,1],["firefox",2,0],["remmina",1,0],["firewalld",1,0],["openbabel",1,0],["unrtf",1,0],["gnome-software",1,0],["gnome-shell",1,0]],
+      "sum":222,
+      "percentage":99
+    },
+    {
+      "release":"Fedora 19",
+      "comps":[["kernel",2,100]],
+      "sum":2,
+      "percentage":0}
+  ]
+}
+```
+Every component in the `comps` attribute is in the form `[name, count, percentage]`.
+
+### Summary statistics
+
+**1) Request**
+
+* The request MUST use GET method.
+* In order to receive a machine parseable response the request MUST contain `Accept` header and must accept `application/json` MIME type (otherwise the response will be HTML).
+
+**2) Resource**
+
+`$BASEURL/summary/$RELEASES/$COMPONENTS/$DURATION/`
+
+* `$RELEASES` may be `*` to select all OS releases, or specify a comma separated list of release name stubs, e.g. `fedora-20,fedora-19`
+* `$COMPONENTS` may be `*` to select all components, or specify a comma separated list of component names
+* `$DURATION` may be `*` to select all-time summary, `d` to select 14 days summary, `w` to select 8 weeks summary or `m` to select 12 months summary
+
+**3) Response**
+
+If the `Accept` header in the request specified `application/json`, the response body will be a JSON object.
+
+Example:
+```
+$ curl -H "Accept: application/json" http://localhost/faf/summary/*/*/d/
+[
+  {
+    "name": "All Fedora Releases",
+    "timeseries": [
+      {
+        "date": "2014-07-11",
+        "count": 477
+      },
+      {
+        "date": "2014-07-12",
+        "count": 381
+      },
+...
+      {
+        "date": "2014-07-25",
+        "count": 0
+      }
+    ]
+  },
+  {
+    "name": "Fedora 20",
+    "timeseries": [
+      {
+        "date": "2014-07-11",
+        "count": 388
+      },
+...
+      {
+        "date": "2014-07-25",
+        "count": 0
+      }
+    ]
+  }
+]
+```
+
+### Hot and long-term problems
+
+**1) Request**
+
+* The request MUST use GET method.
+* In order to receive a machine parseable response the request MUST contain `Accept` header and must accept `application/json` MIME type (otherwise the response will be HTML).
+
+**2) Resource**
+
+`$BASEURL/problems/hot/`, `$BASEURL/problems/longterm/`
+
+**3) Response**
+
+If the `Accept` header in the request specified `application/json`, the response body will be a JSON object.
+
+Example:
+```
+$ curl -H "Accept: application/json" http://localhost/faf/problems/hot/
+[
+  {
+    "count": 11,
+    "crash_function": "unknown function",
+    "id": 890,
+    "components": [
+      "Thunar"
+    ],
+    "bugs": [
+      "https://bugzilla.redhat.com/show_bug.cgi?id=123456789",
+      "https://bugzilla.redhat.com/show_bug.cgi?id=123456790"
+    ]
+  },
+  {
+    "count": 1,
+    "crash_function": "unknown function",
+    "id": 1789,
+    "components": [
+      "Thunar"
+    ],
+    "bugs": [
+      
+    ]
+  },
+...
+]
+```
