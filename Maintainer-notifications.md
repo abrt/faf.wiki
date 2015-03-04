@@ -1,0 +1,26 @@
+# Goal
+Provide push notifications to package maintainers.
+# Notification events
+## New bugzilla attached
+Probably unnecessary, since bugzilla sends it's own e-mails.
+## New report
+Would cause many notifications. Probably only suitable for Fedmsg delivery. Could be on by default.
+## New problem
+Would be noisy due to the fact that problem creation is noisy, i.e. sometimes two problems merge into one, sometimes they split.
+## Report count reaches a given threshold
+Let the threshold be 1000. It's then possible to have a problem with 10 reports, each having a count of 900. This would not trigger.
+### Choosing a threshold
+Maintainer should be able to specify a threshold for each package separately. The default could be some kind of statistic based on report counts for the given package in the last year. (Possibly a median or a finely tuned percentile)
+### Implementation
+* Save counts for every package at the beginning of the day (JSON or pickle)
+* Compare to count at the end of the day
+* Send out notifications for those that passed the threshold
+
+OR
+* Compare sum of ReportHistoryDaily until yesterday with sum until today
+
+## Problem count reaches a given threshold
+As in "New problem", the noisiness could cause duplicate and false notifications.
+# Notification delivery
+* E-mail - We're getting e-mail addresses from FAS.
+* Fedmsg
