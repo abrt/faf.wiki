@@ -3,6 +3,8 @@ Provide push notifications to package maintainers.
 # Notification events
 ## New bugzilla attached
 Probably unnecessary, since bugzilla sends it's own e-mails.
+## New user comment attached
+Comments are usually highly appreciated by maintainers. 
 ## New report
 Would cause many notifications. Probably only suitable for Fedmsg delivery. Could be on by default.
 ## New problem
