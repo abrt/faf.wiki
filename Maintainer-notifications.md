@@ -20,6 +20,8 @@ Maintainer should be able to specify a threshold for each package separately. Th
 
 OR
 * Compare sum of ReportHistoryDaily until yesterday with sum until today
+#### Notes
+The notification email should include information about the parent problem which the notified report belongs to. FAF should be able to track history of parent problems for each report and include information about these changes in the notification emails. FAF should also use a single message ID for all reports grouped in a single problem. The same message ID will allow e-mail clients to group the notifications sent by FAF and the recipients should be less confused.
 
 ## Problem count reaches a given threshold
 As in "New problem", the noisiness could cause duplicate and false notifications.
