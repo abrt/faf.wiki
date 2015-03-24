@@ -2,7 +2,7 @@ This guide will show you how to set up a database for FAF from scratch if you ar
 
 If you are using a database engine not mentioned here and you would like to add a simplistic setup guide, feel free to ping us so that we can add it.
 
-Only Fedora 21 and RHEL/CentOS/Scientific 6 and 7 were tested. You may need to use equivalent alternatives when using a different system.
+Only Fedora 21 and RHEL/CentOS/Scientific 7 were tested. You may need to use equivalent alternatives when using a different system.
 
 ## PostgreSQL
 PostgreSQL is the preferred (and best tested) database engine. You need to install `postgresql-server`, `postgresql`, `python-psycopg2` and `postgresql-semver` packages:<br />
