@@ -29,3 +29,4 @@ As in "New problem", the noisiness could cause duplicate and false notifications
 # Notification delivery
 * E-mail - We're getting e-mail addresses from FAS.
 * Fedmsg
+* https://apps.fedoraproject.org/notifications/
