@@ -1,4 +1,8 @@
-If you do not want to go through the following steps, you can use an experimental [installer](https://github.com/abrt/faf/wiki/Using-The-Installer-To-Install-FAF-(ABRT-server)) that automates most of the install process. However it only works with Fedora and EPEL.
+## Using ansible
+
+Preferred way to install and manage FAF instances is using ansible recipes available at https://github.com/abrt/abrt-ansible repository.
+
+## Manual installation
 
 This guide will walk you through the installation of FAF assuming you need no special tweaks and you do not need to change default paths.<br /><br />
 The guide will focus on Fedora operating system as it is the only one supported at the moment. Every command will also be prepended with `sudo -u faf` so that it is clear that they should be executed with both user and group `faf`. It may work with other credentials as well, but executing as `faf` will prevent future permisson problems.<br /><br />
