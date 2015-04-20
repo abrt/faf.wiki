@@ -30,3 +30,27 @@ As in "New problem", the noisiness could cause duplicate and false notifications
 * E-mail - We're getting e-mail addresses from FAS.
 * Fedmsg
 * https://apps.fedoraproject.org/notifications/
+
+# Fedmsg
+Message sample:
+```json
+"msg": {
+    "url": "https://retrace...../",
+    "id": 1234,
+    "function": "hsw_disable_lcpll",
+    "component": "kernel",
+    "first_occurrence": "2015-04-01",
+    "count": 1001,
+    "type": "kerneloops",
+}
+```
+
+Topics: `org.fedoraproject.{env}.faf.report.threshold{count}`, `org.fedoraproject.{env}.faf.problem.threshold{count}`
+
+Add meta to https://github.com/fedora-infra/fedmsg_meta_fedora_infrastructure/tree/develop/fedmsg_meta_fedora_infrastructure (converting JSON message to text)
+
+Add rules to https://github.com/fedora-infra/fmn.rules
+
+Optionally modify https://github.com/fedora-infra/fmn.consumer/blob/develop/fmn/consumer/backends/mail.py to contain thread-id with to reference reports to the same problem
+
+
