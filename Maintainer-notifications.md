@@ -36,7 +36,8 @@ Message sample:
 ```json
 "msg": {
     "url": "https://retrace...../",
-    "id": 1234,
+    "report_id": 1234,
+    "problem_id": 4321,
     "function": "hsw_disable_lcpll",
     "component": "kernel",
     "first_occurrence": "2015-04-01",
@@ -47,10 +48,12 @@ Message sample:
 
 Topics: `org.fedoraproject.{env}.faf.report.threshold{count}`, `org.fedoraproject.{env}.faf.problem.threshold{count}`
 
+Thresholds are power of 10s `(10**n for n in range(7))`. This way package maintainers can subscribe to notifications about their packages by choosing the appropriate threshold.
+
 Add meta to https://github.com/fedora-infra/fedmsg_meta_fedora_infrastructure/tree/develop/fedmsg_meta_fedora_infrastructure (converting JSON message to text)
 
 Add rules to https://github.com/fedora-infra/fmn.rules
 
 Optionally modify https://github.com/fedora-infra/fmn.consumer/blob/develop/fmn/consumer/backends/mail.py to contain thread-id with to reference reports to the same problem
 
-
+Command to publish messages is to be run once a day separately for problems and reports.
