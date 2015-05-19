@@ -33,6 +33,7 @@ Current response to `POST` of a uReport to `reports/new/`:
 Also see https://github.com/abrt/faf/wiki/HTTP-API
 
 # Proposal
+ABRT client should decide whether to allow further reporting.
 Keep the current response for backward compatibility and add a field `v2` like this:
 ```javascript
 {
