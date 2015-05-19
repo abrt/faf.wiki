@@ -62,3 +62,9 @@ Keep the current response for backward compatibility and add a field `v2` like t
     }
 }
 ```
+
+2015-05-19 13:40 jfilak: It looks good. I have one comment regarding the certainty. The range scares me a bit, so I would like to define a few constants to simplify developing of clients. How about:
+1. SOMEHOW_RELATED (33)
+2. SIMILAR (66)
+3. ALMOST_THE_SAME(99)
+4. BINGO(100)
