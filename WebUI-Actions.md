@@ -2,6 +2,7 @@
 * Be able to start, stop, schedule and monitor FAF actions using the web UI.
 * Actions can possibly take tens of hours to complete.
 * Current functionality to run actions via command-line and schedule using Cron must not be disrupted.
+* Doesn't necessarily need to support RHEL 6, however it must not be disrupted.
 
 # Solution
 Use the Celery task queue.
