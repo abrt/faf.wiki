@@ -12,6 +12,7 @@ Use the Celery task queue.
 * Pass actions parameters a mock command-line options.
 * Create a mock `CmdlineParser` class that creates a web form and mock command-line parameters so that current `tweak_cmdline_parser` code can be used as-is.
 * If necessary, allow actions to create their own web forms.
+* Create a logger that saves the results somewhere. I may be useful to add a custom log level, such as `log_result`, and some progress info.
 
 ## Task management
 * Implement task management UI ( http://blog.miguelgrinberg.com/post/using-celery-with-flask )
