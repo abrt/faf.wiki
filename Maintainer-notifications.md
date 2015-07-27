@@ -57,3 +57,8 @@ Add rules to https://github.com/fedora-infra/fmn.rules
 Optionally modify https://github.com/fedora-infra/fmn.consumer/blob/develop/fmn/consumer/backends/mail.py to contain thread-id with to reference reports to the same problem
 
 Command to publish messages is to be run once a day separately for problems and reports.
+
+# Final implementation
+
+* Manual notification sending: https://github.com/abrt/faf/pull/426
+* Realtime notification sending: https://github.com/abrt/faf/pull/430
