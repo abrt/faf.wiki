@@ -20,4 +20,12 @@ The core of the clustering is implemented in the [satyr](https://github.com/abrt
 ## Bucketing
 Note: The terminology in `create-problems.py` is a little confusing. Buckets are called clusters and backtraces threads.
 ## Clustering
+The clustering itself happens separately on each bucket of at most 2000 backtraces.
+
+First satyr is used to compute distances between each of the backtraces in the cluster. The metric used is the Levenstein edit distance. This process has o(n^2) complexity, so that's why the bucketing is necessary.
+
+Then satyr is used to create a dendrogram of the distances. The resulting cluster are formed by cutting off the dendrogram at 0.3.
 ## Saving to the DB
+The result of clustering is a list of lists of backtraces, e.g. `[[bt1,bt2], [bt3], [bt4,bt5]]`, forming three problems. Imagine this is saved in the DB. Now a new backtrace `bt6` appears that is similar to `bt4` and `bt5`. The result of clustering should be `[[bt1,bt2], [bt3], [bt4,bt5,bt6]]`. We need to save this result to the DB while changing the data as little as possible (And the changes should really be very small, I'd say 95% of problems should stay exactly the same). We need to keep the first two `Problem`s intact and add the new backtrace to the third problem. (Note there is no direct connection between problems resulting from the clustering and `Problem`s in the DB, i.e. the lists don't carry the DB `Problem`'s id)
+
+The `_iter_problems` takes care of this task. For it to work efficiently we need to keep the state of `Problem`s before the clustering in the `reuse_problems` dict. The key of the dict is a tuple of sorted backtrace ids, the value is the DB `Problem` id. This way, perfect matches (the first two problems in our example) can be take care of in constant time by looking up the key. If the key is not found, the best match is used, but to get it, all problems in the previous DB state must be iterated, which is slower. Refer to the `_iter_problems` method code and comments for details.
