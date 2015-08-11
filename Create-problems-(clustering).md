@@ -18,7 +18,7 @@ The core of the clustering is implemented in the [satyr](https://github.com/abrt
 1. Save clusters to the database, keeping the changes to a minimum.
 
 ## Bucketing
-Note: The terminology in `create-problems.py` is a little confusing. Buckets are called clusters and backtraces threads.
+See `pyfaf.actins.create_problems.CreateProblems._create_clusters` method for details. Note the terminology is a little confusing. Buckets are called clusters and backtraces threads.
 ## Clustering
 The clustering itself happens separately on each bucket of at most 2000 backtraces.
 
