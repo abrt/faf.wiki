@@ -63,8 +63,19 @@ Keep the current response for backward compatibility and add a field `v2` like t
 }
 ```
 
-2015-05-19 13:40 jfilak: It looks good. I have one comment regarding the certainty. The range scares me a bit, so I would like to define a few constants to simplify developing of clients. How about:
+### 2015-05-19 13:40 jfilak:
+It looks good. I have one comment regarding the certainty. The range scares me a bit, so I would like to define a few constants to simplify developing of clients. How about:
+
 1. SOMEHOW_RELATED (33)
 2. SIMILAR (66)
 3. ALMOST_THE_SAME(99)
 4. BINGO(100)
+
+### 2015-08-20 12:06 jfilak:
+The main problem we want to sort out by improving the solutions protocol is the inability to distinguish between a solution that makes the problem not report-able and a solution that just provides the reporter with a potentially useful information. Here are the use cases we know about:
+
+1. A bug report for the problem already exists
+2. The problem was not detected in the latest package yet
+3. The problem was caused by an unsupported package/program
+4. The problem is a well known issue that cannot be fixed
+5. A solution for the problem exists
