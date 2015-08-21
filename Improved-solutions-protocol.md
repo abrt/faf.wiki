@@ -72,7 +72,7 @@ It looks good. I have one comment regarding the certainty. The range scares me a
 4. BINGO(100)
 
 ### 2015-08-20 12:06 jfilak:
-The main problem we want to sort out by improving the solutions protocol is the inability to distinguish between a solution that makes the problem not report-able and a solution that just provides the reporter with a potentially useful information. Here are the use cases we know about:
+The main problem we want to sort out by improving the solutions protocol is the inability to distinguish between a solution that makes the problem not report-able and a solution that just provides the reporter with a potentially useful information. Here are the use cases we know:
 
 1. A bug report for the problem already exists
 2. The problem was not detected in the latest package yet
