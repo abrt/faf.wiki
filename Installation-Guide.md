@@ -43,7 +43,7 @@ Now the system is ready for saving reports. Incoming uReport files placed at `/v
 `$ sudo -u faf faf save-reports`<br />
 This iterates through all the incoming reports. If the report is valid it is saved into storage and the file is moved to `/var/spool/faf/reports/saved`. Otherwise the file is moved to `/var/spool/faf/reports/deferred`.<br /><br />
 8. **WebUI**<br />
-If you have installed the webUI, Apache configs should be placed to the correct directory and you only need to (re)start Apache, which will start the webUI at `http://localhost/faf2/`.
+If you have installed the webUI, Apache configs should be placed to the correct directory and you only need to (re)start Apache, which will start the webUI at `http://localhost/faf/`.
 <br /><br />
 9. **Set up cron jobs**<br />
 As the system is quite dynamic, the synchronization with external services should be executed regularly. Server administrators are expected to put these command into `faf` user's crontab, which can result into something like
