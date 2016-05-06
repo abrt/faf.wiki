@@ -6,7 +6,7 @@ Only Fedora 21 and RHEL/CentOS/Scientific 7 were tested. You may need to use equ
 
 ## PostgreSQL
 PostgreSQL is the preferred (and best tested) database engine. You need to install `postgresql-server`, `postgresql`, `python-psycopg2` and `postgresql-semver` packages:<br />
-`# yum install postgresql-server postgresql python-psycopg2 postgresql-semver`<br />
+`# yum install postgresql-server postgresql python-psycopg2 pg-semver`<br />
 Next you need to initialize the postgresql database:<br />
 `# service postgresql initdb`<br />
 Then start the service:<br />
@@ -17,7 +17,7 @@ When the database enging is running, you need to create a user and an actual dat
 `CREATE USER faf;`<br />
 `CREATE DATABASE faf;`<br />
 `GRANT ALL PRIVILEGES ON DATABASE faf TO faf;`<br />
-As the `faf` user in the `faf` database `CREATE EXTENSION semver;`<br />
+As the `faf` user in the `faf` database `CREATE EXTENSION semver;` (you might need to make the faf user superuser: `ALTER USER faf WITH superuser;`)<br />
 If everything works you should see something like this:
 ```
 # sudo -u postgres psql
