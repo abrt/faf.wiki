@@ -28,8 +28,8 @@ The action `init` is designed to fill the database tables by pre-defined constan
 5. **Add repository definitions**<br />
 In order to process reports, FAF needs to have the packages downloaded in its storage. FAF gets these packages from standard package repositories. You need to define the repositories that FAF should use. The `repoadd` and `repoimport` actions are handling this.
 `$ sudo -u faf faf repoadd f18 yum http://dl.fedoraproject.org/pub/fedora/linux/releases/18/Everything/x86_64/os/`<br /><br />
-You can use `$release` and `$basearch` variables in the repository definition. To make these expand correctly, you also need to assign your repository with an operating system and architecture with the `repoassign` action.
-`$ sudo -u faf faf repoadd fedora_repo yum http://dl.fedoraproject.org/pub/fedora/linux/releases/$releasever/Everything/$basearch/os/`
+You can use `$releasever` and `$basearch` variables in the repository definition. To make these expand correctly, you also need to assign your repository with an operating system and architecture with the `repoassign` action.
+`$ sudo -u faf faf repoadd fedora_repo yum http://dl.fedoraproject.org/pub/fedora/linux/releases/\$releasever/Everything/\$basearch/os/`
 `$ sudo -u faf faf repoassign fedora_repo fedora x86_64 i686`<br /><br />
 6. **Pull data from remote services**<br />
 First you need to download operating system releases. There is `pull-releases` action which serves this purpose:<br />
