@@ -17,7 +17,7 @@ Other systems may also work, but have not been tested. These can build the packa
 `$ git clone git://github.com/abrt/faf && cd faf && git checkout new && ./autogen.sh && ./configure && make rpm`<br /><br />
 `$ make install` from git may work, but has not been tested either.<br /><br />
 3. **Configure FAF**<br />
-Open `/etc/faf/faf.conf` and edit `ConnectString` option within `Storage` section to reflect your actual database connection details. The connect string follows RFC1738 format: `driver://user:password@host:port/database`.<br /><br />
+Open `/etc/faf/faf.conf` and edit options starting with `DB` within `Storage` section to reflect your actual database connection details.<br /><br />
 4. **Initialize FAF**<br />
 First create the database schema:<br />
 `$ sudo -u faf faf-migrate-db --create-all`<br />
