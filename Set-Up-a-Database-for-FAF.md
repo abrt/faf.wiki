@@ -6,13 +6,11 @@ Only Fedora 21 and RHEL/CentOS/Scientific 7 were tested. You may need to use equ
 
 ## PostgreSQL
 PostgreSQL is the preferred (and best tested) database engine. You need to install `postgresql-server`, `postgresql`, `python-psycopg2` and `postgresql-semver` packages:<br />
-`# yum install postgresql-server postgresql python-psycopg2 pg-semver`<br />
+`# dnf install postgresql-server postgresql python-psycopg2 pg-semver`<br />
 Next you need to initialize the postgresql database:<br />
-`# service postgresql initdb`<br />
-Then start the service:<br />
-`# service postgresql start`<br />
-And maybe enable it after reboot:<br />
-`# chkconfig postgresql on`<br />
+`# postgresql-setup --initdb --unit postgresql`<br />
+Then start (and enable) the service:<br />
+`# systemctl enable --now postgresql`<br />
 When the database enging is running, you need to create a user and an actual database for FAF. Become `postgres` user and use the command line utility `psql` to do that. Type in the following commands:<br />
 `CREATE USER faf;`<br />
 `CREATE DATABASE faf;`<br />
