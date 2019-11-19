@@ -35,7 +35,7 @@ You can use `$releasever` and `$basearch` variables in the repository definition
 First you need to download operating system releases. There is `pull-releases` action which serves this purpose:<br />
 `$ sudo -u faf faf pull-releases -o fedora`<br /><br />
 Then you need to download components for the releases. This is handled by `pull-components` action. You can specify the operating system with `-o` and the release with `--opsys-release`. If none of these are included, the script will iterate through all available operating systems and releases and download the components for each of them.
-`$ sudo -u faf faf pull-components -o fedora --opsys-release 18 --opsys-release 19 --opsys-release rawhide`<br /><br />
+`$ sudo -u faf faf pull-components -o fedora --opsys-release 31 --opsys-release 32 --opsys-release rawhide`<br /><br />
 Next you need to download packages from previously defined repositories using the `reposync` action. This may take quite a while depending on the size of repositories.<br />
 `$ sudo -u faf faf reposync`<br /><br />
 7. **Ready to save reports**<br />
