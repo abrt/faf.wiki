@@ -10,5 +10,7 @@ Once the time has come to cut a new release, follow these steps:
     * `y = y + 1; z = 0` for __minor__ releases (backwards-compatible changes/features)
     * `z = z + 1` for __bug-fix__ releases (no changes besides bug fixes)
 4. Run `git push <remote>` and `git push <remote> <new-version>`
-5. Run `tito release copr` to build an RPM package in our Copr project
+5. Publish a new release for the tag at https://github.com/abrt/faf/releases/new - this will trigger some automated jobs to:
+    1. generate an SRPM and build it into the @abrt/faf-el8 Copr project;
+    2. build a container image and push it to Quay
 6. Write a short overview in https://github.com/abrt/abrt.github.io/
