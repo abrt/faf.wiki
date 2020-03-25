@@ -1,1 +1,0 @@
-Bug Tracker Plugins have not yet been designed.
