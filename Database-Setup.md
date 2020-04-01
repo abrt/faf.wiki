@@ -1,16 +1,24 @@
 This guide will show you how to set up a database for FAF from scratch if you are not familiar with any of the database engines. If you need an advanced database setup, you most likely know how to do it. The only requirements on FAF side are a read-write database and an appropriate RFC1738-formatted URL in `/etc/faf/faf.conf` (`Storage` section, `ConnectString` option).
 
 ## PostgreSQL
-PostgreSQL is the preferred (and best tested) database engine. You need to install `postgresql-server`, `postgresql`, `python-psycopg2` and `postgresql-semver` packages:<br />
-`# dnf install postgresql-server postgresql python-psycopg2 pg-semver`<br />
-Next you need to initialize the postgresql database:<br />
-`# postgresql-setup --initdb --unit postgresql`<br />
-Then start (and enable) the service:<br />
-`# systemctl enable --now postgresql`<br />
-When the database enging is running, you need to create a user and an actual database for FAF. Become `postgres` user and use the command line utility `psql` to do that. Type in the following commands:<br />
-`CREATE USER faf;`<br />
-`CREATE DATABASE faf;`<br />
-`GRANT ALL PRIVILEGES ON DATABASE faf TO faf;`<br />
+PostgreSQL is the preferred (and best tested) database engine. You need to install `postgresql-server`, `postgresql`, `python-psycopg2` and `postgresql-semver` packages:
+```
+# dnf install postgresql-server postgresql python-psycopg2 pg-semver
+```
+Next you need to initialize the postgresql database:
+```
+# postgresql-setup --initdb --unit postgresql
+```
+Then start (and enable) the service:
+```
+# systemctl enable --now postgresql
+```
+When the database enging is running, you need to create a user and an actual database for FAF. Become `postgres` user and use the command line utility `psql` to do that. Type in the following commands:
+```
+CREATE USER faf;
+CREATE DATABASE faf;
+GRANT ALL PRIVILEGES ON DATABASE faf TO faf;
+```
 As the `faf` user in the `faf` database `CREATE EXTENSION semver;` (you might need to make the faf user superuser: `ALTER USER faf WITH superuser;`)<br />
 If everything works you should see something like this:
 ```
