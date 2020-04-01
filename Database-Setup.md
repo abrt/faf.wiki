@@ -1,8 +1,4 @@
-This guide will show you how to set up a database for FAF from scratch if you are not familiar with any of the database engines. If you need an advanced database setup, you most probably know how to do it. The only requirements on FAF side are a read-write database and an appropriate RFC1738-formatted URL in `/etc/faf/faf.conf` (`Storage` section, `ConnectString` option).
-
-If you are using a database engine not mentioned here and you would like to add a simplistic setup guide, feel free to ping us so that we can add it.
-
-Only Fedora 21 and RHEL/CentOS/Scientific 7 were tested. You may need to use equivalent alternatives when using a different system.
+This guide will show you how to set up a database for FAF from scratch if you are not familiar with any of the database engines. If you need an advanced database setup, you most likely know how to do it. The only requirements on FAF side are a read-write database and an appropriate RFC1738-formatted URL in `/etc/faf/faf.conf` (`Storage` section, `ConnectString` option).
 
 ## PostgreSQL
 PostgreSQL is the preferred (and best tested) database engine. You need to install `postgresql-server`, `postgresql`, `python-psycopg2` and `postgresql-semver` packages:<br />
