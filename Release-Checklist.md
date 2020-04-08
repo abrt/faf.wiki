@@ -1,5 +1,3 @@
-Once the time has come to cut a new release, follow these steps:
-
 1. Make sure there are no regressions (easy for me to say, what with there not being any proper tests)
     * Whatever tests exist __*must*__ be passing
     * Pylint warnings __*may*__ be ignored if they only pertain to code style
