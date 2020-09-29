@@ -2,7 +2,7 @@
     * Whatever tests exist __*must*__ be passing
     * Pylint warnings __*may*__ be ignored if they only pertain to code style
     * Distribution package builds __*must not*__ be failing
-2. Write release notes in `CHANGELOG.md`
+2. Write release notes in `CHANGELOG.md` and stage it for commit (`git add CHANGELOG.md`)
 3. Run `tito tag --use-version=x.y.z`, where
     * `x = x + 1; y = 0; z = 0` for __major__ releases (significant changes/new features, backwards compatibility is essentially broken)
     * `y = y + 1; z = 0` for __minor__ releases (backwards-compatible changes/features)
