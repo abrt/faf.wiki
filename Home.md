@@ -23,3 +23,4 @@ FAF handles reports in [uReport](https://github.com/abrt/faf/wiki/uReport) forma
 - Jakub Filak <<jfilak@redhat.com>>
 - Martin Milata <<mmilata@redhat.com>>
 - Karel Klic
+- Matej Grabovsky <<mgrabovs@redhat.com>>
